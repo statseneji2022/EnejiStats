@@ -104,7 +104,7 @@ export default function PlayerDetail({ player, onClose, onRequestStats }: { play
           ) : null}
 
           <div class="btn-row sqx-detail__actions">
-            <a class="btn btn-outline btn-sm" href={`/player-profile.html?id=${encodeURIComponent(player.player_id)}`} target="_blank" rel="noopener noreferrer"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Public Profile</a>
+            <a class="btn btn-outline btn-sm" href={`/players/${encodeURIComponent(player.player_id)}`} target="_blank" rel="noopener noreferrer"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Public Profile</a>
             <button type="button" class="btn btn-primary btn-sm" onClick={onRequestStats}><i class="fas fa-satellite-dish" aria-hidden="true"></i> Request Stats Tracking</button>
             <button type="button" class="btn btn-ghost btn-sm" onClick={onClose}>Close</button>
           </div>

@@ -10,6 +10,7 @@ import * as preact from 'preact';
 import * as preactHooks from 'preact/hooks';
 import htm from 'htm';
 import './register.css';
+import CataloguePicker from '../../components/CataloguePicker';
 
 (function(){
 'use strict';
@@ -25,7 +26,6 @@ const FALLBACK_POSITION_MAP = {
   'Attacker':   ['ST','CF','LW','RW'],
 };
 const FALLBACK_PLAYER_LEVELS = ['Professional','Semi-Professional','Academy','Local','University'];
-const FALLBACK_CLUB_LEVELS   = ['Professional','Semi-Professional','Academy','Local','University'];
 
 const LANGUAGES_LIST   = ['English','French','Arabic','Portuguese','Hausa','Yoruba','Igbo','Swahili','Amharic','Zulu','Afrikaans','Twi','Wolof','Fulani','Spanish','German','Italian'];
 const EDUCATION_LEVELS = ['B.Sc.','M.Sc.','Ph.D.','HND','OND','O-Level (WAEC/NECO)','A-Level','NCE','MBA','B.Eng.','B.Ed.','B.Tech.','Other'];
@@ -236,13 +236,13 @@ function SiteHeader() {
         </button>
         <ul class=${'site-nav' + (menuOpen ? ' open' : '')} role="list">
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="/livescore">Livescore</a></li>
-          <li><a href="/leaderboard.html">Leaderboard</a></li>
-          <li><a href="/pricing.html">Pricing</a></li>
-          <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/register.html" class="btn-register active">Register</a></li>
-          <li><a href="/login.html">Sign In</a></li>
+          <li><a href="/leaderboard">Leaderboard</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/register" class="btn-register active">Register</a></li>
+          <li><a href="/login">Sign In</a></li>
         </ul>
       </div>
     </header>`;
@@ -260,16 +260,16 @@ function SiteFooter() {
         </div>
         <div class="footer-col">
           <h4>Quick Links</h4>
-          <ul>${['Home','About','Pricing','Leaderboard','Contact','Register'].map(l => html`<li key=${l}><a href="/${l.toLowerCase()}.html">${l}</a></li>`)}</ul>
+          <ul>${['Home','About','Pricing','Leaderboard','Contact','Register'].map(l => html`<li key=${l}><a href=${l === 'Home' ? '/' : `/${l.toLowerCase()}`}>${l}</a></li>`)}</ul>
         </div>
         <div class="footer-col">
           <h4>For Users</h4>
           <ul>
             <li><a href="#">Player Stats</a></li>
             <li><a href="#">Club Stats</a></li>
-            <li><a href="/register.html?role=dco">Become a Data-Collection Officer</a></li>
-            <li><a href="/register.html?role=scout">Become a Scout</a></li>
-            <li><a href="/register.html?role=agent">Agent Programme</a></li>
+            <li><a href="/register?role=dco">Become a Data-Collection Officer</a></li>
+            <li><a href="/register?role=scout">Become a Scout</a></li>
+            <li><a href="/register?role=agent">Agent Programme</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -282,7 +282,7 @@ function SiteFooter() {
       </div>
       <div class="footer-bottom">
         <span>© ${YEAR_NOW} EnejiStats. All rights reserved.</span>
-        <span><a href="/privacy-terms.html" style="margin-left:12px">Terms</a><a href="/privacy-terms.html#privacy" style="margin-left:12px">Privacy</a><a href="/cookies.html" style="margin-left:12px">Cookies</a></span>
+        <span><a href="/privacy-terms" style="margin-left:12px">Terms</a><a href="/privacy-terms#privacy" style="margin-left:12px">Privacy</a><a href="/cookies" style="margin-left:12px">Cookies</a></span>
       </div>
     </footer>`;
 }
@@ -452,7 +452,7 @@ function EmailField({value, onChange}) {
         </span>
       </div>
       ${status === 'ok'    ? html`<p id="email-status-msg" class="email-status ok"   role="status"><i class="fas fa-check-circle" aria-hidden="true"></i> Email available</p>` : ''}
-      ${status === 'taken' ? html`<p id="email-status-msg" class="email-status err"  role="alert"><i class="fas fa-times-circle" aria-hidden="true"></i> Already registered — <a href="/login.html">Sign in?</a></p>` : ''}
+      ${status === 'taken' ? html`<p id="email-status-msg" class="email-status err"  role="alert"><i class="fas fa-times-circle" aria-hidden="true"></i> Already registered — <a href="/login">Sign in?</a></p>` : ''}
     </div>`;
 }
 
@@ -994,10 +994,9 @@ function PlayerFields({d, set, posMap, playerLevels, countries, allPositions}) {
         <div class="section-block-title"><i class="fas fa-futbol" aria-hidden="true"></i> Football Profile</div>
         <div class="form-group">
           <label>Player Level <span class="req">*</span></label>
-          <select class="form-control" value=${d.playerLevel || ''} onChange=${e => set('playerLevel', e.target.value)}>
-            <option value="">Select level</option>
-            ${playerLevels.map(l => html`<option key=${l}>${l}</option>`)}
-          </select>
+          <${CataloguePicker} kind="level" appliesTo="player" id="reg-player-level" required=${true}
+            value=${d.playerLevel || ''} placeholder="Search and select your level"
+            onPick=${name => set('playerLevel', name)} />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -1293,10 +1292,9 @@ function ClubFields({d, set, countries}) {
       <div class="section-block">
         <div class="section-block-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Club Level <span class="req">*</span></div>
         <div class="form-group" style="margin-bottom:0">
-          <select class="form-control" required value=${d.clubLevel || ''} onChange=${e => set('clubLevel', e.target.value)}>
-            <option value="">Select Club Level</option>
-            ${FALLBACK_CLUB_LEVELS.map(l => html`<option key=${l}>${l}</option>`)}
-          </select>
+          <${CataloguePicker} kind="level" appliesTo="club" id="reg-club-level" required=${true}
+            value=${d.clubLevel || ''} placeholder="Search and select the club's level"
+            onPick=${name => set('clubLevel', name)} />
         </div>
       </div>
 
@@ -2370,7 +2368,7 @@ function Step2({role, d, set, onNext, onBack, legalAccepted, setLegalAccepted, l
         <p style="font-size:.74rem;color:#64748b;margin-top:8px;padding-left:26px">
           By checking above you confirm you have read both our Terms of Service and Privacy Policy.
           <button type="button" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:0;font-size:.74rem;text-decoration:underline;font-family:inherit"
-            onClick=${e => { e.preventDefault(); window.open('/privacy-terms.html', '_blank'); }}>
+            onClick=${e => { e.preventDefault(); window.open('/privacy-terms', '_blank'); }}>
             Open in new tab
           </button>
         </p>
@@ -2379,7 +2377,7 @@ function Step2({role, d, set, onNext, onBack, legalAccepted, setLegalAccepted, l
       <${DocOverlay}
         open=${showLegal}
         title="Terms of Service & Privacy Policy"
-        fetchUrl="privacy-terms.html"
+        fetchUrl="/privacy-terms"
         formData=${d}
         role=${role}
         onClose=${() => setShowLegal(false)}
@@ -2561,7 +2559,7 @@ function SuccessPage({role, userData}) {
           <li>Return here and sign in to access your dashboard</li>
         </ol>
       </div>
-      <a href="/login.html" class="btn btn-gold btn-full" style="max-width:300px;margin:0 auto 12px;display:flex">
+      <a href="/login" class="btn btn-gold btn-full" style="max-width:300px;margin:0 auto 12px;display:flex">
         <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Go to Sign In
       </a>
       <p style="font-size:.76rem;color:#475569;margin-top:12px">
@@ -2886,9 +2884,9 @@ function App() {
             ${!success ? html`
   <div class="auth-links">
     <span class="auth-links-text">Already have an account?</span>
-    <a href="/login.html" class="auth-link">Sign in</a>
+    <a href="/login" class="auth-link">Sign in</a>
     <span class="auth-divider" aria-hidden="true"></span>
-    <a href="/forgot-password.html" class="auth-link">Forgot password?</a>
+    <a href="/forgot-password" class="auth-link">Forgot password?</a>
   </div>` : ''}
           </div>
         </div>

@@ -300,7 +300,7 @@ export default function StatsTab({ active }: { active: boolean }) {
   const copyProfileLink = () => {
     const pid = player?.player_id || player?.user_id || '';
     if (!pid) { addToast('Player ID not available yet', 'error', 2500); return; }
-    const profileUrl = `${window.location.origin}/player-profile.html?id=${encodeURIComponent(pid)}`;
+    const profileUrl = `${window.location.origin}/players/${encodeURIComponent(pid)}`;
     copyText(profileUrl).then((ok) => addToast(ok ? 'Profile link copied! Share it so scouts can view your card.' : `Copy this link: ${profileUrl}`, ok ? 'success' : 'info', ok ? 3000 : 12000));
   };
   const handleSharePng = async () => {

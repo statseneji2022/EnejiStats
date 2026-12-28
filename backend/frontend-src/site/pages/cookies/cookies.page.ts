@@ -25,28 +25,28 @@ import './cookies.css';
         <a href="/"><img src="/static/images/eneji-stats-branding.png" alt="EnejiStats" class="eneji-logo-img eneji-logo-standalone"/></a>
         <nav><ul class="nav-links">
           <li><a href="/">Home</a></li>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="/about">About</a></li>
           <li><a href="/livescore">Livescore</a></li>
           <li class="dropdown">
             <a class="dropdown-toggle" href="#">Stats Area <i class="fas fa-chevron-down" style="font-size:0.65rem"></i></a>
-            <div class="dropdown-menu"><a href="/browse.html">Player</a><a href="/browse.html">Browse</a></div>
+            <div class="dropdown-menu"><a href="/browse">Player</a><a href="/browse">Browse</a></div>
           </li>
-          <li><a href="/leaderboard.html">Leaderboard</a></li>
-          <li><a href="/competitions.html">Competitions & Trials</a></li>
-          <li><a href="/pricing.html">Pricing</a></li>
-          <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/register.html" class="btn-nav">Register / Sign In</a></li>
+          <li><a href="/leaderboard">Leaderboard</a></li>
+          <li><a href="/competitions">Competitions & Trials</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/register" class="btn-nav">Register / Sign In</a></li>
         </ul></nav>
         <button class="hamburger" onClick=${() => setMenuOpen(true)} aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
       <div class=${'mobile-nav' + (menuOpen ? ' open' : '')}>
         <button class="mobile-nav-close" onClick=${() => setMenuOpen(false)}><i class="fas fa-times"></i></button>
         <a href="/" onClick=${() => setMenuOpen(false)}>Home</a>
-        <a href="/about.html" onClick=${() => setMenuOpen(false)}>About</a>
+        <a href="/about" onClick=${() => setMenuOpen(false)}>About</a>
         <a href="/livescore" onClick=${() => setMenuOpen(false)}>Livescore</a>
-        <a href="/pricing.html" onClick=${() => setMenuOpen(false)}>Pricing</a>
-        <a href="/contact.html" onClick=${() => setMenuOpen(false)}>Contact</a>
-        <a href="/register.html" style="color:var(--primary);font-weight:700" onClick=${() => setMenuOpen(false)}>Register / Sign In</a>
+        <a href="/pricing" onClick=${() => setMenuOpen(false)}>Pricing</a>
+        <a href="/contact" onClick=${() => setMenuOpen(false)}>Contact</a>
+        <a href="/register" style="color:var(--primary);font-weight:700" onClick=${() => setMenuOpen(false)}>Register / Sign In</a>
       </div>
     </header>`;
   }
@@ -62,19 +62,19 @@ import './cookies.css';
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/livescore">Livescore</a></li>
-            <li><a href="/pricing.html">Pricing</a></li><li><a href="/leaderboard.html">Leaderboard</a></li>
-            <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+            <li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/livescore">Livescore</a></li>
+            <li><a href="/pricing">Pricing</a></li><li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>For Users</h4>
           <ul>
-            <li><a href="/browse.html">Player Stats</a></li>
-            <li><a href="/browse.html?type=clubs">Club Stats</a></li>
-            <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
-            <li><a href="/register.html?role=scout">Become a Scout</a></li>
-            <li><a href="/register.html?role=agent">Agent Programme</a></li>
+            <li><a href="/browse">Player Stats</a></li>
+            <li><a href="/browse?type=clubs">Club Stats</a></li>
+            <li><a href="/register?role=dco">Become a Data Scout</a></li>
+            <li><a href="/register?role=scout">Become a Scout</a></li>
+            <li><a href="/register?role=agent">Agent Programme</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -91,7 +91,7 @@ import './cookies.css';
       </div>
       <div class="footer-bottom">
         <span>© ${year} Enejistats. All rights reserved.</span>
-        <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookies</a></span>
+        <span><a href="/terms-privacy">Terms</a> · <a href="/privacy-terms">Privacy</a> · <a href="/cookies">Cookies</a></span>
       </div>
     </footer>`;
   }
@@ -131,7 +131,7 @@ import './cookies.css';
       ${modalOpen && html`<${Modal}/>`}
       ${visible && html`<div class="cookie-banner">
         <div class="cookie-inner">
-          <p class="cookie-text">We use cookies. See our <a href="/cookies.html">Cookie Policy</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
+          <p class="cookie-text">We use cookies. See our <a href="/cookies">Cookie Policy</a> and <a href="/privacy-terms">Privacy Policy</a>.</p>
           <div class="cookie-actions">
             <button class="cookie-btn manage" onClick=${()=>setModalOpen(true)}>Manage preferences</button>
             <button class="cookie-btn reject" onClick=${rejectNonEssential}>Reject non-essential</button>

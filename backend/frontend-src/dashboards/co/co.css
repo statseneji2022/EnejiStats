@@ -56,3 +56,8 @@
   .co-core .co-pagelist button[aria-current="true"] { border-bottom-color: var(--primary); }
   .co-core .co-cf { grid-template-columns: 1fr 1fr; }
 }
+
+/* Competition catalogue: duplicate confirmation and note (CompetitionForm.tsx) */
+.co-core .co-distinct { display: flex; align-items: flex-start; gap: .5rem; margin: .4rem 0; padding: .6rem .7rem; border: 1px solid #fde68a; background: #fffbeb; border-radius: 8px; font-size: .8rem; color: #92400e; font-weight: 600; }
+.co-core .co-distinct input { margin-top: .15rem; }
+.co-core .co-catalogue-note { margin: .4rem 0 .8rem; font-size: .75rem; color: #64748b; }

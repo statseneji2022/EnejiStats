@@ -1439,7 +1439,39 @@ async def _club_match_records(
 
     merged.sort(key=sort_key, reverse=True)
     offset = max(0, page - 1) * limit
-    return merged[offset:offset + limit]
+    page_rows = merged[offset:offset + limit]
+    await _apply_performance_rule(page_rows, club)
+    return page_rows
+
+
+async def _apply_performance_rule(rows: List[dict], club: dict) -> None:
+    """Match cards carry performance scores only when 11 players of each team were tracked.
+
+    The club's own score for a match is the average of its participating players' scores.
+    """
+    import performance_engine
+    await performance_engine.apply_match_gate(rows)
+    own_names = {_club_name_key(name) for name in (club.get("club_name"), club.get("name")) if name}
+    for row in rows:
+        withheld = row.get("performance_score_status") != "published"
+        if withheld:
+            groups = [row.get("players")]
+            lineups = row.get("lineups") if isinstance(row.get("lineups"), dict) else {}
+            groups += [(lineups.get(side) or {}).get("players") if isinstance(lineups.get(side), dict) else None
+                       for side in ("home", "away")]
+            for group in groups:
+                for player in group if isinstance(group, list) else []:
+                    if isinstance(player, dict) and player.get("performance_score"):
+                        player["performance_score"] = None
+        side = str(row.get("club_side") or row.get("side") or "").lower()
+        if side not in ("home", "away"):
+            home = _club_name_key(row.get("home_team") or row.get("home_team_name"))
+            away = _club_name_key(row.get("away_team") or row.get("away_team_name"))
+            side = "home" if home and home in own_names else "away" if away and away in own_names else ""
+        row["club_performance_score"] = None if withheld else performance_engine.club_score(row, side)
+        row["opponent_performance_score"] = (
+            None if withheld or not side
+            else performance_engine.club_score(row, "away" if side == "home" else "home"))
 
 
 _CLUB_SEARCH_METRIC_ALIASES = {

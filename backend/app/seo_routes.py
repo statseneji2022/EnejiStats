@@ -60,10 +60,16 @@ logger = None
 MongoSerializer = None
 profile_page_path: Optional[Path] = None
 
-PUBLIC_SITE_URL = os.getenv(
-    "PUBLIC_SITE_URL",
-    "https://enejistats.onrender.com",
-).rstrip("/")
+#: Set only when the origin is fixed explicitly (PUBLIC_SITE_URL or setup_dependencies).
+PUBLIC_SITE_URL = os.getenv("PUBLIC_SITE_URL", "").strip().rstrip("/")
+
+
+def _origin() -> str:
+    """Canonical origin for absolute addresses: the fixed one, else the visitor's own."""
+    if PUBLIC_SITE_URL:
+        return PUBLIC_SITE_URL
+    import site_pages
+    return site_pages.site_url()
 
 
 def setup_dependencies(
@@ -195,7 +201,7 @@ def _absolute_media(value: Any) -> str:
         return text
     if text.startswith("//"):
         return "https:" + text
-    return f"{PUBLIC_SITE_URL}/{text.lstrip('/')}"
+    return f"{_origin()}/{text.lstrip('/')}"
 
 
 def _player_id(doc: dict[str, Any]) -> str:
@@ -283,7 +289,7 @@ def _public_player(doc: dict[str, Any]) -> dict[str, Any]:
             doc, "photo_url", "photo", "avatar", "profile_photo", "profileImage", "imageUrl"
         )),
         "club_id": str(_value(doc, "club_id", "clubId")),
-        "url": f"{PUBLIC_SITE_URL}{_profile_path(doc)}",
+        "url": f"{_origin()}{_profile_path(doc)}",
     }
 
     # Keep only non-sensitive, explicitly public fields in the embed payload.
@@ -463,7 +469,8 @@ def _player_page(player: dict[str, Any]) -> Response:
 
 
 def _strip_origin(url: str) -> str:
-    return url[len(PUBLIC_SITE_URL):] if url.startswith(PUBLIC_SITE_URL) else url
+    origin = _origin()
+    return url[len(origin):] if url.startswith(origin) else url
 
 
 # ---------------------------------------------------------------------------
@@ -509,7 +516,7 @@ def _public_club(doc: dict[str, Any]) -> dict[str, Any]:
         "bio": str(_value(doc, "bio", "description", "about")),
         "verified": bool(_value(doc, "verified", "is_verified", "isVerified", default=False)),
         "season": _json_safe(season),
-        "url": f"{PUBLIC_SITE_URL}{_club_path(doc)}",
+        "url": f"{_origin()}{_club_path(doc)}",
     }
 
 
@@ -651,7 +658,7 @@ async def _club_squad(doc: dict[str, Any], limit: int = 100) -> list[dict[str, A
         {
             "name": _player_name(player),
             "position": str(_value(player, "position", "preferred_position", "preferredPosition")),
-            "url": f"{PUBLIC_SITE_URL}{_profile_path(player)}",
+            "url": f"{_origin()}{_profile_path(player)}",
         }
         for player in docs if _is_public(player)
     ]
@@ -812,6 +819,7 @@ async def public_player_profile_short(uid: str) -> Response:
     return RedirectResponse(url=_profile_path(doc), status_code=308)
 
 
+@router.get("/seo/player-profile", include_in_schema=False)
 @router.get("/seo/player-profile.html")
 async def legacy_player_profile(request: Request) -> RedirectResponse:
     """Move existing query-string links to the stable player address."""
@@ -932,7 +940,7 @@ async def _directory(kind: str, page: int) -> Response:
         "numberOfItems": len(items),
         "itemListElement": [
             {"@type": "ListItem", "position": (page - 1) * DIRECTORY_PAGE_SIZE + offset,
-             "name": item["name"], "url": f"{PUBLIC_SITE_URL}{item['url']}"}
+             "name": item["name"], "url": f"{_origin()}{item['url']}"}
             for offset, item in enumerate(items, start=1)
         ],
     }
@@ -947,8 +955,8 @@ async def _directory(kind: str, page: int) -> Response:
         index=True,
         json_ld=[listing],
         breadcrumbs=[("Home", "/"), (label, f"/{noun}")],
-        prev_url=f"{PUBLIC_SITE_URL}{page_url(page - 1)}" if page > 1 else None,
-        next_url=f"{PUBLIC_SITE_URL}{page_url(page + 1)}" if page < pages else None,
+        prev_url=f"{_origin()}{page_url(page - 1)}" if page > 1 else None,
+        next_url=f"{_origin()}{page_url(page + 1)}" if page < pages else None,
         context={
             "items": items, "page_number": page, "page_count": pages, "noun": noun,
             "prev_page": page_url(page - 1) if page > 1 else None,
@@ -958,14 +966,25 @@ async def _directory(kind: str, page: int) -> Response:
     )
 
 
+def _first_page_duplicate(request: Request, noun: str) -> Optional[RedirectResponse]:
+    """`/players?page=1` (or any other query) is the same page as `/players`: one address only."""
+    params = dict(request.query_params)
+    page = params.pop("page", None)
+    if page in ("1", "0", "") or (page is None and params):
+        return RedirectResponse(url=f"/{noun}", status_code=301)
+    if params:
+        return RedirectResponse(url=f"/{noun}?page={page}", status_code=301)
+    return None
+
+
 @router.get("/players", response_class=HTMLResponse)
-async def players_directory(page: int = 1) -> Response:
-    return await _directory("players", page)
+async def players_directory(request: Request, page: int = 1) -> Response:
+    return _first_page_duplicate(request, "players") or await _directory("players", page)
 
 
 @router.get("/clubs", response_class=HTMLResponse)
-async def clubs_directory(page: int = 1) -> Response:
-    return await _directory("clubs", page)
+async def clubs_directory(request: Request, page: int = 1) -> Response:
+    return _first_page_duplicate(request, "clubs") or await _directory("clubs", page)
 
 
 # ---------------------------------------------------------------------------
@@ -1007,10 +1026,10 @@ async def sitemap() -> Response:
         raise HTTPException(status_code=500, detail="Player collection is not configured")
     player_total = await players_collection.count_documents(_PUBLIC_FILTER)
     club_total = await clubs_collection.count_documents(_PUBLIC_FILTER) if clubs_collection is not None else 0
-    files = [f"{PUBLIC_SITE_URL}/sitemap-pages.xml"]
-    files += [f"{PUBLIC_SITE_URL}/sitemap-players-{number}.xml"
+    files = [f"{_origin()}/sitemap-pages.xml"]
+    files += [f"{_origin()}/sitemap-players-{number}.xml"
               for number in range(1, max(1, math.ceil(player_total / SITEMAP_PAGE_SIZE)) + 1)]
-    files += [f"{PUBLIC_SITE_URL}/sitemap-clubs-{number}.xml"
+    files += [f"{_origin()}/sitemap-clubs-{number}.xml"
               for number in range(1, max(1, math.ceil(club_total / SITEMAP_PAGE_SIZE)) + 1)]
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>'
@@ -1029,8 +1048,8 @@ async def sitemap_pages() -> Response:
         _sitemap_entry(item["loc"], changefreq=item["changefreq"], priority=item["priority"])
         for item in site_pages.sitemap_pages()
     ]
-    entries.append(_sitemap_entry(f"{PUBLIC_SITE_URL}/players", changefreq="daily", priority="0.8"))
-    entries.append(_sitemap_entry(f"{PUBLIC_SITE_URL}/clubs", changefreq="daily", priority="0.8"))
+    entries.append(_sitemap_entry(f"{_origin()}/players", changefreq="daily", priority="0.8"))
+    entries.append(_sitemap_entry(f"{_origin()}/clubs", changefreq="daily", priority="0.8"))
     return _urlset(entries)
 
 
@@ -1052,7 +1071,7 @@ async def sitemap_players(number: int) -> Response:
     return await _profile_sitemap(
         players_collection, number,
         lambda doc: _sitemap_entry(
-            f"{PUBLIC_SITE_URL}{_profile_path(doc)}", _lastmod(doc), "weekly", "0.7",
+            f"{_origin()}{_profile_path(doc)}", _lastmod(doc), "weekly", "0.7",
             _absolute_media(_value(doc, "photo_url", "photo", "avatar", "profile_photo", "profileImage", "imageUrl")),
         ),
     )
@@ -1063,7 +1082,7 @@ async def sitemap_clubs(number: int) -> Response:
     return await _profile_sitemap(
         clubs_collection, number,
         lambda doc: _sitemap_entry(
-            f"{PUBLIC_SITE_URL}{_club_path(doc)}", _lastmod(doc), "weekly", "0.7",
+            f"{_origin()}{_club_path(doc)}", _lastmod(doc), "weekly", "0.7",
             _absolute_media(_value(doc, "logo", "avatar", "badge_url", "badge", "logo_url")),
         ),
     )
@@ -1079,5 +1098,5 @@ async def robots() -> PlainTextResponse:
     ]
     lines = ["User-agent: *", "Allow: /", "Allow: /static/"]
     lines += [f"Disallow: {path}" for path in private]
-    lines += ["", f"Sitemap: {PUBLIC_SITE_URL}/sitemap.xml", ""]
+    lines += ["", f"Sitemap: {_origin()}/sitemap.xml", ""]
     return PlainTextResponse("\n".join(lines), headers={"Cache-Control": "public, max-age=3600"})

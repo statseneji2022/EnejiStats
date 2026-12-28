@@ -457,6 +457,7 @@ class MatchCreateBody(BaseModel):
     match_time: str
     venue: str
     competition: Optional[str] = None
+    competition_id: Optional[str] = None
     home_team_id: Optional[str] = None
     away_team_id: Optional[str] = None
     venue_id: Optional[str] = None
@@ -1011,6 +1012,10 @@ async def _create_manual_match(body: MatchCreateBody, admin: dict) -> dict:
     if activity_history_collection is None:
         raise HTTPException(status_code=503, detail="Audit storage is unavailable; match creation is disabled")
     payload = body.model_dump() if hasattr(body, "model_dump") else body.dict()
+    # A competition is chosen from the catalogue (catalogue_routes.py), never typed freely.
+    import catalogue_routes
+    payload.pop("competition_id", None)
+    payload.update(await catalogue_routes.competition_fields(body.competition, getattr(body, "competition_id", None)))
     payload.update({
         "home_club_id": _text(body.home_team_id), "away_club_id": _text(body.away_team_id),
         "home_team": _text(body.home_team), "away_team": _text(body.away_team),
@@ -1347,6 +1352,11 @@ async def admin_match_categories(request: Request, q: Optional[str] = None):
         "categories", (matches_collection, stats_requests_collection, clubs_collection),
         ("category", "match_category", "category_name", "age_category", "team_category", "player_level"),
     )
+    # Levels of the catalogue come first; values found only on older records follow them.
+    import catalogue_routes
+    levels = catalogue_routes.level_names()
+    known = {catalogue_routes.canonical_key(name) for name in levels}
+    result = levels + [v for v in result if catalogue_routes.canonical_key(v) not in known]
     if q: result = [v for v in result if q.strip().lower() in v.lower()]
     return {"categories": [{"name": v, "value": v} for v in result]}
 
@@ -1357,8 +1367,14 @@ async def admin_competitions(request: Request, q: Optional[str] = None):
         "competitions", (matches_collection, stats_requests_collection),
         ("competition", "competition_name", "league"),
     )
+    # The catalogue is the source of competitions; names found only on older records follow it.
+    import catalogue_routes
+    listed = (await catalogue_routes.list_competitions(q=q or "", limit=50))["competitions"]
+    known = {catalogue_routes.canonical_key(item["name"]) for item in listed}
     if q: result = [v for v in result if q.strip().lower() in v.lower()]
-    return {"competitions": [{"name": v, "value": v} for v in result]}
+    legacy = [v for v in result if catalogue_routes.canonical_key(v) not in known]
+    return {"competitions": [{"name": item["name"], "value": item["name"], "id": item["canonical_id"], "registered": True} for item in listed]
+                            + [{"name": v, "value": v, "registered": False} for v in legacy]}
 
 @router.get("/api/admin/match-requests/accepted")
 async def admin_accepted_match_requests_standalone(request: Request, limit: int = 250):

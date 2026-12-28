@@ -34,6 +34,12 @@ function MatchPanel({ match: current }) {
         {d?(<span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {fmtDate(d)}</span>):null}
         {current.time||current.match_time?(<span><i class="fa-regular fa-clock" aria-hidden="true"></i> {current.time||current.match_time}</span>):null}
         {current.competition?(<span><i class="fa-solid fa-trophy" aria-hidden="true"></i> {current.competition}</span>):null}
+        {/* Club performance score: the average of its players' scores, published only for a fully tracked match (11 players per team). */}
+        {Number(current.club_performance_score)>0
+          ?(<span title="Average performance score of your players who took part"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Club performance {Number(current.club_performance_score).toFixed(1)}/10{Number(current.opponent_performance_score)>0?` · opponent ${Number(current.opponent_performance_score).toFixed(1)}/10`:''}</span>)
+          :current.performance_score_status==='withheld'
+            ?(<span title={current.performance_score_note||''}><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Performance score not published — {Number(current.performance_coverage?.tracked_players)||0} of 22 players tracked</span>)
+            :null}
         {current.venue||current.venue_address?(<span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {current.venue||current.venue_address}</span>):null}
         {current.attendance?(<span><i class="fa-solid fa-users" aria-hidden="true"></i> {Number(current.attendance).toLocaleString()} attendance</span>):null}
       </div>
@@ -148,7 +154,7 @@ export default function StatsTab({ active }: { active: boolean }) {
   /* ── Share / download ── */
   const copyProfileLink=()=>{
     if(!clubId){toast('Club ID not available yet','error',2500);return}
-    const url=`${window.location.origin}/club-profile.html?id=${encodeURIComponent(clubId)}`;
+    const url=`${window.location.origin}/clubs/${encodeURIComponent(clubId)}`;
     copyText(url).then(ok=>toast(ok?'Club profile link copied! Share it with players, scouts and other clubs.':`Copy this link: ${url}`,ok?'success':'info',ok?3000:12000));
   };
   const reportFile=()=>{

@@ -138,8 +138,8 @@ import './forgot-password.css';
           <p class="header-tagline">Africa’s Football Intelligence Platform</p>
           <nav class="header-nav" aria-label="Site navigation">
             <a href="/">Home</a>
-            <a href="/login.html">Login</a>
-            <a href="/register.html" class="nav-cta">Register</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-cta">Register</a>
           </nav>
         </header>
       `;
@@ -311,9 +311,9 @@ import './forgot-password.css';
           </form>
 
           <div class="bottom-nav" aria-label="Navigation links">
-            <a href="/login.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
+            <a href="/login"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
             <span class="sep" aria-hidden="true">•</span>
-            <a href="/register.html">Create Account</a>
+            <a href="/register">Create Account</a>
             <span class="sep" aria-hidden="true">•</span>
             <a href="/">Return Home</a>
           </div>
@@ -641,9 +641,9 @@ import './forgot-password.css';
           </div>
 
           <div class="bottom-nav" aria-label="Navigation links">
-            <a href="/login.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
+            <a href="/login"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
             <span class="sep" aria-hidden="true">•</span>
-            <a href="/register.html">Create Account</a>
+            <a href="/register">Create Account</a>
             <span class="sep" aria-hidden="true">•</span>
             <a href="/">Return Home</a>
           </div>
@@ -836,9 +836,9 @@ import './forgot-password.css';
           </form>
 
           <div class="bottom-nav" aria-label="Navigation links">
-            <a href="/login.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
+            <a href="/login"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Login</a>
             <span class="sep" aria-hidden="true">•</span>
-            <a href="/register.html">Create Account</a>
+            <a href="/register">Create Account</a>
             <span class="sep" aria-hidden="true">•</span>
             <a href="/">Return Home</a>
           </div>
@@ -877,7 +877,7 @@ import './forgot-password.css';
           <div class="divider" aria-hidden="true"></div>
 
           <div class="success-btn-group">
-            <a href="/login.html" class="btn btn-gold btn-ripple" style="text-decoration:none">
+            <a href="/login" class="btn btn-gold btn-ripple" style="text-decoration:none">
               <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In
             </a>
             <a href="/" class="btn btn-outline" style="text-decoration:none">

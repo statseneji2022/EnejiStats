@@ -1,10 +1,10 @@
 {
-  "_htm.module-BUS7V0yW.js": {
-    "file": "dashboards/site/htm.module-BUS7V0yW.js",
+  "_htm.module-QoCR7GgN.js": {
+    "file": "dashboards/site/htm.module-QoCR7GgN.js",
     "name": "htm.module"
   },
   "frontend-src/site/index.ts": {
-    "file": "dashboards/site/site-HJbdkVxB.js",
+    "file": "dashboards/site/site-DhfKgr9t.js",
     "name": "site",
     "src": "frontend-src/site/index.ts",
     "isEntry": true,
@@ -30,180 +30,180 @@
     ]
   },
   "frontend-src/site/pages/about/about.page.ts": {
-    "file": "dashboards/site/about.page-SwCtPqll.js",
+    "file": "dashboards/site/about.page-D_WlzzF3.js",
     "name": "about.page",
     "src": "frontend-src/site/pages/about/about.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/about-DwKH7gP_.css"
     ]
   },
   "frontend-src/site/pages/browse/browse.page.ts": {
-    "file": "dashboards/site/browse.page-Al7voE8k.js",
+    "file": "dashboards/site/browse.page-r-vG5NJG.js",
     "name": "browse.page",
     "src": "frontend-src/site/pages/browse/browse.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/browse-BxCt_3Lz.css"
     ]
   },
   "frontend-src/site/pages/club-profile/club-profile.page.ts": {
-    "file": "dashboards/site/club-profile.page-BIP8pb15.js",
+    "file": "dashboards/site/club-profile.page-hu_Epz8d.js",
     "name": "club-profile.page",
     "src": "frontend-src/site/pages/club-profile/club-profile.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/club-profile-BvIJrp6S.css"
     ]
   },
   "frontend-src/site/pages/competitions/competitions.page.ts": {
-    "file": "dashboards/site/competitions.page-BkaSVzwN.js",
+    "file": "dashboards/site/competitions.page-D1a2_WP6.js",
     "name": "competitions.page",
     "src": "frontend-src/site/pages/competitions/competitions.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/competitions-BiWZsFgt.css"
     ]
   },
   "frontend-src/site/pages/contact/contact.page.ts": {
-    "file": "dashboards/site/contact.page-D5Ql2NlU.js",
+    "file": "dashboards/site/contact.page-uB2YV5Mb.js",
     "name": "contact.page",
     "src": "frontend-src/site/pages/contact/contact.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/contact-lvok-49W.css"
     ]
   },
   "frontend-src/site/pages/cookies/cookies.page.ts": {
-    "file": "dashboards/site/cookies.page-Cl4M4Qyl.js",
+    "file": "dashboards/site/cookies.page-CVv_1Eql.js",
     "name": "cookies.page",
     "src": "frontend-src/site/pages/cookies/cookies.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/cookies-Q9VKKzr5.css"
     ]
   },
   "frontend-src/site/pages/forgot-password/forgot-password.page.ts": {
-    "file": "dashboards/site/forgot-password.page-DvQG45F_.js",
+    "file": "dashboards/site/forgot-password.page-C1b7DRXY.js",
     "name": "forgot-password.page",
     "src": "frontend-src/site/pages/forgot-password/forgot-password.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/forgot-password-DyXyRFtc.css"
     ]
   },
   "frontend-src/site/pages/index/index.page.ts": {
-    "file": "dashboards/site/index.page-DiIvfrr5.js",
+    "file": "dashboards/site/index.page-LeKtYp11.js",
     "name": "index.page",
     "src": "frontend-src/site/pages/index/index.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/index-C1mHiGxg.css"
     ]
   },
   "frontend-src/site/pages/leaderboard/leaderboard.page.ts": {
-    "file": "dashboards/site/leaderboard.page-BHo9m9SO.js",
+    "file": "dashboards/site/leaderboard.page-CaejURe0.js",
     "name": "leaderboard.page",
     "src": "frontend-src/site/pages/leaderboard/leaderboard.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/leaderboard-lxUa2CaS.css"
     ]
   },
   "frontend-src/site/pages/login/login.page.ts": {
-    "file": "dashboards/site/login.page-CQEE0LZp.js",
+    "file": "dashboards/site/login.page-CGXl4ft5.js",
     "name": "login.page",
     "src": "frontend-src/site/pages/login/login.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/login-C2vMb6XN.css"
     ]
   },
   "frontend-src/site/pages/player-profile/player-profile.page.ts": {
-    "file": "dashboards/site/player-profile.page-Dxj_oPhs.js",
+    "file": "dashboards/site/player-profile.page-CCLb17j0.js",
     "name": "player-profile.page",
     "src": "frontend-src/site/pages/player-profile/player-profile.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/player-profile-CPFAkzgV.css"
     ]
   },
   "frontend-src/site/pages/pricing/pricing.page.ts": {
-    "file": "dashboards/site/pricing.page-DVR6P8Xj.js",
+    "file": "dashboards/site/pricing.page-Myz-N74O.js",
     "name": "pricing.page",
     "src": "frontend-src/site/pages/pricing/pricing.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/pricing-x9nGWC9G.css"
     ]
   },
   "frontend-src/site/pages/privacy-terms/privacy-terms.page.ts": {
-    "file": "dashboards/site/privacy-terms.page-BlUIDO5m.js",
+    "file": "dashboards/site/privacy-terms.page-DCOsUzGE.js",
     "name": "privacy-terms.page",
     "src": "frontend-src/site/pages/privacy-terms/privacy-terms.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/privacy-terms-BWDfMJAs.css"
     ]
   },
   "frontend-src/site/pages/register/register.page.ts": {
-    "file": "dashboards/site/register.page-t_muDoMv.js",
+    "file": "dashboards/site/register.page-OQuBCOV2.js",
     "name": "register.page",
     "src": "frontend-src/site/pages/register/register.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
-      "dashboards/site/register-CrdleW98.css"
+      "dashboards/site/register-B6X10rrf.css"
     ]
   },
   "frontend-src/site/pages/terms-privacy/terms-privacy.page.ts": {
-    "file": "dashboards/site/terms-privacy.page-sCtJTdHA.js",
+    "file": "dashboards/site/terms-privacy.page-DVcgKcka.js",
     "name": "terms-privacy.page",
     "src": "frontend-src/site/pages/terms-privacy/terms-privacy.page.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_htm.module-BUS7V0yW.js"
+      "_htm.module-QoCR7GgN.js"
     ],
     "css": [
       "dashboards/site/terms-privacy-BffMqOUM.css"

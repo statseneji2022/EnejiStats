@@ -17,7 +17,7 @@ export interface ScoutClub {
 }
 export interface WatchEntry { entryId: string; addedAt: string; player: ScoutPlayer; }
 export interface Page<T> { rows: T[]; total: number; page: number; pages: number; }
-export interface StatsSummary { matches: number; score: number; stats: Record<string, number>; }
+export interface StatsSummary { matches: number; score: number; ratedMatches?: number; stats: Record<string, number>; }
 export interface ScoutReport {
   id: string; type: string; title: string; notes: string; createdAt: string; playerId: string; clubId: string;
   compareIds: string[]; content: Dict; raw: Dict;

@@ -1239,7 +1239,11 @@ def _normalise_player(raw: Any, player_order: int) -> tuple[Dict[str, Any], List
         profile.pop("minutes_played", None)
 
     try:
-        score = float(calculate_performance_score(calculation_stats, position) or 0)
+        try:
+            score = float(calculate_performance_score(
+                calculation_stats, position, minutes_played if minutes_raw not in (None, "") else None) or 0)
+        except TypeError:  # an injected two-argument scorer
+            score = float(calculate_performance_score(calculation_stats, position) or 0)
         profile["performance_score"] = score if math.isfinite(score) else 0.0
     except Exception:
         profile["performance_score"] = 0.0

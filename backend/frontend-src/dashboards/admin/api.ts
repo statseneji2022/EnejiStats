@@ -246,6 +246,20 @@ export const settingsApi = {
   setRegion: (region: string, multiplier: number, forceAll: boolean, reauthToken: string) => apiCall<Dict>(`/admin/pricing/region/${enc(region)}`, { ...body('PATCH', { multiplier, force_all: forceAll }), headers: { 'X-Pricing-Reauth-Token': reauthToken } }),
 };
 
+/* ── Competitions and levels catalogue (catalogue_routes.py) ── */
+export const catalogueApi = {
+  competitions: (q: string, signal?: Sig) => get(`/admin/catalogue/competitions${query({ q })}`, signal),
+  createCompetition: (data: Dict) => apiCall<Dict>('/admin/catalogue/competitions', body('POST', data)),
+  updateCompetition: (id: string, data: Dict) => apiCall<Dict>(`/admin/catalogue/competitions/${enc(id)}`, body('PUT', data)),
+  deleteCompetition: (id: string, force: boolean) => apiCall<Dict>(`/admin/catalogue/competitions/${enc(id)}${query({ force: force ? 'true' : '' })}`, { method: 'DELETE' }),
+  levels: (signal?: Sig) => get('/admin/catalogue/levels', signal),
+  createLevel: (data: Dict) => apiCall<Dict>('/admin/catalogue/levels', body('POST', data)),
+  updateLevel: (id: string, data: Dict) => apiCall<Dict>(`/admin/catalogue/levels/${enc(id)}`, body('PUT', data)),
+  deleteLevel: (id: string) => apiCall<Dict>(`/admin/catalogue/levels/${enc(id)}`, { method: 'DELETE' }),
+  /** Duplicate check while a name is typed: the exact entry, similar entries and the ID the name would get. */
+  check: (kind: 'competition' | 'level', name: string, exclude: string, signal?: Sig) => get(`/admin/catalogue/check${query({ kind, name, exclude })}`, signal),
+};
+
 /* ── Public location lists used by filters ──────────────────── */
 export const locationApi = {
   countries: (signal?: Sig) => get('/public/countries', signal),

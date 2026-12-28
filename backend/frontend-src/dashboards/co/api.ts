@@ -183,7 +183,6 @@ export const competitionApi = {
   list: (signal?: AbortSignal) => apiCall<{ competitions: Competition[] }>('/co/competitions', { signal, timeoutMs: 45000 }),
   create: (data: Dict) => apiCall<Dict>('/co/competitions', jsonBody('POST', data)),
   update: (id: string, data: Dict) => apiCall<Dict>(`/co/competitions/${enc(id)}`, jsonBody('PUT', data)),
-  remove: (id: string) => apiCall<Dict>(`/co/competitions/${enc(id)}`, { method: 'DELETE' }),
   registrations: (id: string, signal?: AbortSignal) => apiCall<{ registrations: Dict[]; total: number }>(`/co/competitions/${enc(id)}/registrations`, { signal }),
   register: (id: string, registrationId: string) => apiCall<Dict>(`/co/competitions/${enc(id)}/registrations/${enc(registrationId)}/register`, { method: 'POST' }),
 };

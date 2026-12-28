@@ -11,6 +11,7 @@
  * The server creates every request through the player stats-request channel.
  */
 import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
+import CataloguePicker from '../../components/CataloguePicker';
 import { cmApi } from '../../api';
 import Avatar from '../../components/Avatar';
 import EmptyState from '../../components/EmptyState';
@@ -284,7 +285,7 @@ export function PlayerRequestCard({ ctx }) {
             <Field label="Kick-off time" required><Input type="time" value={form.match_time} required onChange={(v) => set({ match_time: v })} /></Field>
             <Field label="Kick-off timezone" required hint="Set automatically from the venue country."><Select value={form.match_timezone} options={TIMEZONES} onChange={(v) => set({ match_timezone: v })} /></Field>
             <Field label="Match type" required><Select value={form.match_type} options={MATCH_TYPES} onChange={(v) => set({ match_type: v })} /></Field>
-            <div class="mc-span-2"><Field label="Competition / league (optional)"><Input value={form.competition} placeholder="e.g. NPFL, FA Cup, State League" onChange={(v) => set({ competition: v })} /></Field></div>
+            <div class="mc-span-2"><CataloguePicker kind="competition" id="mc-competition" label="Competition / league (optional)" value={form.competition || ''} hint="Choose from the registered competitions. Leave empty for a match outside a competition." onPick={(name, entry) => set({ competition: name, competition_id: entry?.canonical_id || '' })} /></div>
           </div>
         </Section>
 

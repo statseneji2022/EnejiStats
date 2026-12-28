@@ -31,29 +31,29 @@ import './leaderboard.css';
       <div class="header-inner">
         <${Logo}/>
         <nav class="nav-desktop">
-          <a href="/">Home</a><a href="/about.html">About</a><a href="/livescore">Livescore</a>
+          <a href="/">Home</a><a href="/about">About</a><a href="/livescore">Livescore</a>
           <div class="dropdown">
             <a href="#">Stats Area <i class="fas fa-chevron-down" style="font-size:0.65rem"/></a>
-            <div class="dropdown-menu"><a href="/browse.html">Browse</a></div>
+            <div class="dropdown-menu"><a href="/browse">Browse</a></div>
           </div>
-          <a href="/leaderboard.html" class="active">Leaderboard</a>
-          <a href="/competitions.html">Competitions & Trials</a>
-          <a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a>
-          <a href="/register.html" class="btn-nav">Register / Sign In</a>
+          <a href="/leaderboard" class="active">Leaderboard</a>
+          <a href="/competitions">Competitions & Trials</a>
+          <a href="/pricing">Pricing</a><a href="/contact">Contact</a>
+          <a href="/register" class="btn-nav">Register / Sign In</a>
         </nav>
         <button class="hamburger" onClick=${()=>setOpen(true)}><span/><span/><span/></button>
       </div>
       <div class=${'mobile-nav'+(open?' open':'')}>
         <div class="mobile-nav-top"><${Logo}/><button class="close-btn" onClick=${()=>setOpen(false)}><i class="fas fa-times"/></button></div>
         <a href="/" onClick=${()=>setOpen(false)}>Home</a>
-        <a href="/about.html" onClick=${()=>setOpen(false)}>About</a>
+        <a href="/about" onClick=${()=>setOpen(false)}>About</a>
         <a href="/livescore" onClick=${()=>setOpen(false)}>Livescore</a>
-        <a href="/browse.html" onClick=${()=>setOpen(false)}>Browse</a>
-        <a href="/leaderboard.html" class="active" onClick=${()=>setOpen(false)}>Leaderboard</a>
-        <a href="/competitions.html" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
-        <a href="/pricing.html" onClick=${()=>setOpen(false)}>Pricing</a>
-        <a href="/contact.html" onClick=${()=>setOpen(false)}>Contact</a>
-        <a href="/register.html" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
+        <a href="/browse" onClick=${()=>setOpen(false)}>Browse</a>
+        <a href="/leaderboard" class="active" onClick=${()=>setOpen(false)}>Leaderboard</a>
+        <a href="/competitions" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
+        <a href="/pricing" onClick=${()=>setOpen(false)}>Pricing</a>
+        <a href="/contact" onClick=${()=>setOpen(false)}>Contact</a>
+        <a href="/register" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
       </div>
     </header>`;
   }
@@ -68,15 +68,15 @@ import './leaderboard.css';
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/livescore">Livescore</a></li>
-            <li><a href="/pricing.html">Pricing</a></li><li><a href="/leaderboard.html">Leaderboard</a></li>
-            <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+            <li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/livescore">Livescore</a></li>
+            <li><a href="/pricing">Pricing</a></li><li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
           </ul>
         </div>
         <div class="footer-col"><h4>For Users</h4><ul>
-          <li><a href="/browse.html">Player Stats</a></li><li><a href="/browse.html?type=clubs">Club Stats</a></li>
-          <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
-          <li><a href="/register.html?role=scout">Become a Scout</a></li>
+          <li><a href="/browse">Player Stats</a></li><li><a href="/browse?type=clubs">Club Stats</a></li>
+          <li><a href="/register?role=dco">Become a Data Scout</a></li>
+          <li><a href="/register?role=scout">Become a Scout</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>
           <li><a href="mailto:enejistats@gmail.com"><i class="fas fa-envelope" style="width:16px"/> enejistats@gmail.com</a></li>
@@ -85,7 +85,7 @@ import './leaderboard.css';
       </div>
       <div class="footer-bottom">
         <span>© ${year} EnejiStats. All rights reserved.</span>
-        <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookies</a></span>
+        <span><a href="/terms-privacy">Terms</a> · <a href="/privacy-terms">Privacy</a> · <a href="/cookies">Cookies</a></span>
       </div>
     </footer>`;
   }
@@ -346,7 +346,7 @@ function App(){
         <div class="cta-banner">
           <h2>Get on the Leaderboard</h2>
           <p>Register as a player or club and request verified match stats to start climbing the rankings.</p>
-          <a href="/register.html" class="btn-gold"><i class="fas fa-user-plus"/> Register Free</a>
+          <a href="/register" class="btn-gold"><i class="fas fa-user-plus"/> Register Free</a>
         </div>
       </div>
       <${Footer}/>

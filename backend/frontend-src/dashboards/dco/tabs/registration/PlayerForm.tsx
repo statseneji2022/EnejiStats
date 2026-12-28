@@ -6,6 +6,7 @@ import { useDco } from '../../state/useDco';
 import { useLoad } from '../../state/useLoad';
 import type { Dict } from '../../types';
 import { DirectorySearch, EMAIL, EMPTY_PLACE, EmailField, Field, GpsCapture, ImagePicker, LegalConsent, PasswordFields, PlaceFields, legalRecord, passwordProblems, type Gps, type Place } from './fields';
+import CataloguePicker from '../../components/CataloguePicker';
 
 const BLANK = {
   player_level: '', first_name: '', middle_name: '', last_name: '', dob: '', dob_visible: true, gender: '', height: '', weight: '', nationality: 'Nigerian',
@@ -16,7 +17,6 @@ const BLANK = {
 export default function PlayerForm({ onRegistered }: { onRegistered: () => void }) {
   const { toast, reload } = useDco();
   const positions = useLoad((signal) => registrationApi.positions(signal), []);
-  const levels = useLoad((signal) => registrationApi.playerLevels(signal), []);
   const [form, setForm] = useState(BLANK);
   const [place, setPlace] = useState<Place>(EMPTY_PLACE);
   const [gps, setGps] = useState<Gps | null>(null);
@@ -31,7 +31,6 @@ export default function PlayerForm({ onRegistered }: { onRegistered: () => void 
   const input = (key: keyof typeof BLANK) => (event: Event) => set(key, (event.currentTarget as HTMLInputElement).value as never);
 
   const groups: Record<string, string[]> = (positions.data?.positions as Record<string, string[]>) ?? {};
-  const levelList: string[] = Array.isArray(levels.data) ? levels.data : (levels.data?.levels ?? []);
   const options = form.position_category ? groups[form.position_category] ?? [] : Object.values(groups).flat();
 
   const validate = (): Dict => {
@@ -111,7 +110,7 @@ export default function PlayerForm({ onRegistered }: { onRegistered: () => void 
       <h4 class="rg-section">Football profile</h4>
       <div class="form-row rg-row-3">
         <Field id="rp-level" label="Player level" required error={errors.player_level}>
-          <select id="rp-level" class="dc-select" value={form.player_level} onChange={input('player_level')}><option value="">{levels.error ? 'Levels could not be loaded' : 'Select…'}</option>{levelList.map((level) => <option key={level} value={level}>{level}</option>)}</select>
+          <CataloguePicker kind="level" appliesTo="player" id="rp-level" required value={form.player_level} placeholder="Search and select the level" onPick={(name) => set('player_level', name)} />
         </Field>
         <Field id="rp-cat" label="Position group">
           <select id="rp-cat" class="dc-select" value={form.position_category} onChange={(event) => setForm((c) => ({ ...c, position_category: event.currentTarget.value, preferred_position: '' }))}><option value="">All positions</option>{Object.keys(groups).map((name) => <option key={name} value={name}>{name}</option>)}</select>

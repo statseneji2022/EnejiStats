@@ -300,6 +300,7 @@ class COCompetitionRequest(BaseModel):
     regLink:       Optional[str] = ""
     registration_fee: Optional[float] = 0
     customFields: Optional[List[Dict[str, Any]]] = None
+    confirmDistinct: Optional[bool] = False     # "this is not the similar competition that already exists"
 
 
 class COAnnouncementRequest(BaseModel):
@@ -1114,6 +1115,8 @@ async def co_list_competitions(request: Request):
 
         comps.append({
             "id":            c.get("id") or str(c["_id"]),
+            "canonicalId":   c.get("canonical_id") or "",
+            "duplicateOf":   c.get("duplicate_of") or "",
             "_id":           str(c["_id"]),
             "name":          c.get("name", ""),
             "category":      c.get("category", ""),
@@ -1199,9 +1202,15 @@ async def co_create_competition(
     if max_teams > 0 and max_bookings > max_teams:
         raise HTTPException(status_code=400, detail="Maximum booking holds cannot exceed maximum registration slots.")
 
+    # One record per competition: an existing name is refused and a similar one must be confirmed.
+    import catalogue_routes
+    identity = await catalogue_routes.competition_identity(body.name, confirm_distinct=bool(body.confirmDistinct))
+
     now  = _now()
     doc  = {
-        "name":          body.name.strip(),
+        **identity,
+        "catalogue_source": "communications_officer",
+        "name":          identity["name"],
         "category":      (body.category or "").strip(),
         "status":        body.status or "Draft",
         "startDate":     body.startDate or "",
@@ -1242,14 +1251,20 @@ async def co_create_competition(
         "updated_at":    now,
     }
 
-    result = await competitions_collection.insert_one(doc)
+    try:
+        result = await competitions_collection.insert_one(doc)
+    except Exception as exc:
+        if exc.__class__.__name__ == "DuplicateKeyError":
+            raise HTTPException(status_code=409, detail={
+                "code": "duplicate", "message": "This competition is already registered."})
+        raise
     doc["id"]   = str(result.inserted_id)
     doc["_id"]  = str(result.inserted_id)
 
     await _log_activity(co_id, "comp", f"Competition '{body.name.strip()}' created")
     logger.info("[co_create_comp] %s created by %s", body.name, co_id)
 
-    return JSONResponse({"competition": doc, "created": True})
+    return JSONResponse({"competition": _json_safe(doc), "created": True})
 
 
 # ============================================================
@@ -1278,9 +1293,17 @@ async def co_update_competition(
     if max_teams > 0 and max_bookings > max_teams:
         raise HTTPException(status_code=400, detail="Maximum booking holds cannot exceed maximum registration slots.")
 
+    # Renaming must not turn this competition into a copy of another one.
+    import catalogue_routes
+    identity: Dict[str, Any] = {}
+    if catalogue_routes.canonical_key(body.name) != (comp.get("canonical_key") or catalogue_routes.canonical_key(comp.get("name"))):
+        identity = await catalogue_routes.competition_identity(
+            body.name, exclude_id=comp["_id"], confirm_distinct=bool(body.confirmDistinct))
+
     now    = _now()
     update = {
-        "name":          (body.name or "").strip(),
+        **identity,
+        "name":          identity.get("name") or catalogue_routes.clean_name(body.name),
         "category":      (body.category or "").strip(),
         "status":        body.status or "Draft",
         "startDate":     body.startDate or "",
@@ -1337,20 +1360,18 @@ async def co_update_competition(
 
 @router.delete("/api/co/competitions/{comp_id}")
 async def co_delete_competition(comp_id: str, request: Request):
+    """A Communications Officer registers and edits competitions but cannot delete one.
+
+    Competitions are shared by every dashboard (matches, stats requests, registrations);
+    only the admin can remove one, from Admin > Settings > Competitions.
+    """
     payload = await _require_co(request)
     co_id   = payload.get("sub") or payload.get("user_id", "")
-
-    comp = await _find_competition(comp_id)
-    if not comp:
-        raise HTTPException(status_code=404, detail="Competition not found.")
-
-    comp_name = comp.get("name", comp_id)
-    await competitions_collection.delete_one({"_id": comp["_id"]})
-
-    await _log_activity(co_id, "comp", f"Competition '{comp_name}' deleted")
-    logger.info("[co_delete_comp] %s deleted by %s", comp_id, co_id)
-
-    return JSONResponse({"deleted": True, "id": comp_id})
+    logger.info("[co_delete_comp] refused for %s (requested by %s)", comp_id, co_id)
+    raise HTTPException(
+        status_code=403,
+        detail="Only an administrator can delete a competition. Set its status to Cancelled or ask the admin to remove it.",
+    )
 
 
 # ============================================================

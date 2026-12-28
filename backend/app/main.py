@@ -1751,45 +1751,12 @@ async def upsert_leaderboard_entries(period_type: str, period_identifier: str, l
 # PERFORMANCE SCORE
 # ============================================================
 
-def calculate_performance_score(stats: dict, position: str = None) -> float:
-    minutes = stats.get("minutes_played", 0) or 1
-    factor = 90 / minutes if minutes > 0 else 1
-    weights = {
-        "goals": 2.8, "assists": 1.8,
-        "shots_on_target": 0.9, "shots_off_target": 0.2,
-        "successful_dribbles": 0.4, "unsuccessful_dribbles": -0.25,
-        "successful_crosses": 0.5, "unsuccessful_crosses": -0.25,
-        "fouls_won": 0.3,
-        "successful_short_passes": 0.08, "unsuccessful_short_passes": -0.05,
-        "successful_long_passes": 0.15, "unsuccessful_long_passes": -0.08,
-        "aerial_duels_won": 0.4, "aerial_duels_lost": -0.25,
-        "tackles_won": 0.6, "tackles_lost": -0.35,
-        "interceptions": 0.5, "clearances": 0.6,
-        "saves": 0.8, "goals_conceded": -0.6,
-        "penalty_saves": 3.0, "clean_sheets": 2.5,
-        "yellow_cards": -1.2, "red_cards": -3.5,
-        "fouls_given": -0.4, "offsides": -0.2,
-        "dispossessed": -0.3,
-    }
-    multipliers = {
-        "ATTACK":     {"goals": 1.4, "assists": 1.1, "tackles_won": 1.2, "clearances": 1.3},
-        "MIDFIELD":   {"successful_short_passes": 1.6, "successful_long_passes": 1.8, "assists": 1.3, "interceptions": 1.2, "tackles_won": 1.1},
-        "DEFENCE":    {"goals": 1.5, "assists": 1.3, "clearances": 1.3, "interceptions": 1.2, "tackles_won": 1.3, "aerial_duels_won": 1.1},
-        "GOALKEEPER": {"saves": 1.8, "penalty_saves": 2.0, "clean_sheets": 1.3, "goals": 2.5, "assists": 1.5},
-    }
-    category = get_position_category(position) if position else "MIDFIELD"
-    pos_multiplier = multipliers.get(category, {})
-    total_score = 3.5
-    for stat, value in stats.items():
-        if stat == "minutes_played" or not isinstance(value, (int, float)):
-            continue
-        base_weight = weights.get(stat, 0)
-        multiplier = pos_multiplier.get(stat, 1.0)
-        adjusted_value = value ** 0.9
-        total_score += adjusted_value * base_weight * multiplier
-    total_score = total_score * factor
-    total_score = 10 * (1 - pow(2.71828, -0.2 * total_score))
-    return round(max(0, min(10, total_score)), 2)
+import performance_engine
+
+
+def calculate_performance_score(stats: dict, position: str = None, minutes_played: float = None) -> float:
+    """Match performance score (0–10). The formula lives in performance_engine.py."""
+    return performance_engine.calculate_performance_score(stats, position, minutes_played)
 
 # ============================================================
 # MATCH DEDUPLICATION UTILITIES
@@ -2553,6 +2520,8 @@ async def lifespan(app: FastAPI):
                 await initialize_collections()
                 if globals().get("_live_match") is not None:
                     await _live_match.ensure_indexes()
+                if globals().get("_catalogue") is not None:
+                    await _catalogue.ensure_catalogue()
                 # Load the single persisted pricing configuration into the shared
                 # pricing service before seed-dependent workflows start.
                 pricing_doc = await platform_settings_collection.find_one({"key": "platform"})
@@ -2705,6 +2674,11 @@ class PasswordHashScrubMiddleware:
 
 
 app.add_middleware(PasswordHashScrubMiddleware)
+
+# One address per public page (".html" twins, trailing slashes and other hosts
+# answer with a permanent redirect) — see seo_canonical.py.
+import seo_canonical
+app.add_middleware(seo_canonical.CanonicalAddressMiddleware)
 
 # ============================================================
 # PATH CONFIGURATION
@@ -3091,8 +3065,8 @@ async def get_positions_config():
 
 @app.get("/api/config/player-levels")
 async def get_player_levels_config():
-    """Return valid player level options."""
-    return JSONResponse(PLAYER_LEVELS_CONFIG)
+    """Return valid player level options (the admin's level catalogue)."""
+    return JSONResponse(await _catalogue.fresh_level_names("player") or PLAYER_LEVELS_CONFIG)
 
 # ============================================================
 # PUBLIC DATA ENDPOINTS — no auth required
@@ -3862,6 +3836,13 @@ app.include_router(_vpr.router)
 logger.info("visitor_public_routes mounted — %d routes", len(_vpr.router.routes))
 
 # -- Player dashboard routes
+performance_engine.setup(globals())
+
+# Competitions and player / club levels: one catalogue with canonical IDs (catalogue_routes.py).
+import catalogue_routes as _catalogue
+_catalogue.setup(globals())
+app.include_router(_catalogue.router)
+
 import player_dashboard_routes as _pdr
 _pdr._setup_dependencies(globals())
 app.include_router(_pdr.router)
@@ -3873,7 +3854,8 @@ import seo_routes as _seo
 _seo.setup_dependencies(
     globals(),
     profile_page_path=_TEMPLATES_DIR / "player-profile.html",
-    public_site_url=site_pages.site_url(),
+    # Fixed only when PUBLIC_SITE_URL is set; otherwise each request's own origin is used.
+    public_site_url=os.getenv("PUBLIC_SITE_URL", "").strip() or None,
 )
 app.include_router(_seo.router)
 

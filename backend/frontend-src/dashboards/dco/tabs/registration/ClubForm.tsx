@@ -3,9 +3,9 @@ import { useState } from 'preact/hooks';
 import { authApi, registrationApi } from '../../api';
 import { errorText, text } from '../../lib/format';
 import { useDco } from '../../state/useDco';
-import { useLoad } from '../../state/useLoad';
 import type { Dict } from '../../types';
 import { DirectorySearch, EMAIL, EMPTY_PLACE, EmailField, Field, GpsCapture, ImagePicker, LegalConsent, PasswordFields, PlaceFields, legalRecord, passwordProblems, type Gps, type Place } from './fields';
+import CataloguePicker from '../../components/CataloguePicker';
 
 const BLANK = {
   club_level: '', club_name: '', club_nickname: '', founded: '', full_name: '', city: '', email: '', phone: '', whatsapp: '', club_email: '', club_phone: '',
@@ -15,7 +15,6 @@ const venueLabel = (v: Dict) => ({ title: text(v.venue_name || v.name), detail: 
 
 export default function ClubForm({ onRegistered, onNeedVenue }: { onRegistered: () => void; onNeedVenue: () => void }) {
   const { toast, reload } = useDco();
-  const levels = useLoad((signal) => registrationApi.clubLevels(signal), []);
   const [form, setForm] = useState(BLANK);
   const [place, setPlace] = useState<Place>(EMPTY_PLACE);
   const [office, setOffice] = useState<Gps | null>(null);
@@ -29,7 +28,6 @@ export default function ClubForm({ onRegistered, onNeedVenue }: { onRegistered: 
   const [done, setDone] = useState<Dict | null>(null);
   const set = <K extends keyof typeof BLANK>(key: K, value: (typeof BLANK)[K]) => setForm((current) => ({ ...current, [key]: value }));
   const input = (key: keyof typeof BLANK) => (event: Event) => set(key, (event.currentTarget as HTMLInputElement).value as never);
-  const levelList: string[] = levels.data?.levels ?? [];
   const searchVenues = (q: string, signal: AbortSignal) => registrationApi.venues({ q, country: place.country_code }, signal).then((r) => (r.venues ?? r.results ?? []) as Dict[]);
 
   const validate = (): Dict => {
@@ -102,7 +100,7 @@ export default function ClubForm({ onRegistered, onNeedVenue }: { onRegistered: 
       <div class="form-row rg-row-3">
         <Field id="rc-name" label="Club name" required error={errors.club_name}><input id="rc-name" value={form.club_name} maxLength={100} onInput={input('club_name')} autocomplete="off" /></Field>
         <Field id="rc-nick" label="Nickname"><input id="rc-nick" value={form.club_nickname} maxLength={60} onInput={input('club_nickname')} /></Field>
-        <Field id="rc-level" label="Club level" required error={errors.club_level}><select id="rc-level" class="dc-select" value={form.club_level} onChange={input('club_level')}><option value="">{levels.error ? 'Levels could not be loaded' : 'Select…'}</option>{levelList.map((level) => <option key={level} value={level}>{level}</option>)}</select></Field>
+        <Field id="rc-level" label="Club level" required error={errors.club_level}><CataloguePicker kind="level" appliesTo="club" id="rc-level" required value={form.club_level} placeholder="Search and select the level" onPick={(name) => set('club_level', name)} /></Field>
       </div>
       <div class="form-row rg-row-3">
         <Field id="rc-founded" label="Year founded" error={errors.founded}><input id="rc-founded" inputMode="numeric" maxLength={4} value={form.founded} onInput={input('founded')} /></Field>

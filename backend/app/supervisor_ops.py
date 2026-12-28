@@ -1322,6 +1322,7 @@ async def create_unlisted(sid: str, aliases: set, dco_id: str, fields: dict) -> 
                       match_timezone="Africa/Lagos", venue_name=text(fields.get("venue")), venue=text(fields.get("venue")),
                       venue_state=text(fields.get("venue_state")), venue_lga=text(fields.get("venue_lga")),
                       venue_country=text(fields.get("venue_country")), match_type=text(fields.get("competition")),
+                      competition=text(fields.get("competition")), competition_id=text(fields.get("competition_id")),
                       notes=text(fields.get("notes")))
     await db("dco_assignments").insert_one(row)
     await _join_team(sid, doc)

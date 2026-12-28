@@ -46,8 +46,22 @@ _env: Optional[Environment] = None
 
 
 def site_url() -> str:
-    """Canonical origin of the public site, without a trailing slash."""
-    return os.getenv("PUBLIC_SITE_URL", "https://enejistats.onrender.com").strip().rstrip("/")
+    """Canonical origin of the public site, without a trailing slash.
+
+    PUBLIC_SITE_URL when it is set; otherwise the address the visitor is using
+    (see seo_canonical.py), so canonical tags never point at another domain.
+    """
+    configured = os.getenv("PUBLIC_SITE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
+    try:
+        import seo_canonical
+        origin = seo_canonical.request_origin.get()
+        if origin:
+            return origin
+    except Exception:  # outside a request (start-up, scripts)
+        pass
+    return "https://enejistats.onrender.com"
 
 
 def absolute(path: str) -> str:

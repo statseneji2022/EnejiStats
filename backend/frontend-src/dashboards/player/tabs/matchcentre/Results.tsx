@@ -84,6 +84,7 @@ export function ResultsCard({ matches, posGroup, failed, onRetry }) {
                   {m.minutes_played != null ? <span><i class="fas fa-clock"></i> {m.minutes_played}'</span> : null}
                   {m.stats?.goals != null || m.stats?.assists != null ? <span><i class="fas fa-futbol"></i> {m.stats?.goals != null ? `${m.stats.goals}G` : '—'} / {m.stats?.assists != null ? `${m.stats.assists}A` : '—'}</span> : null}
                   {venue ? <span><i class="fas fa-location-dot"></i> {venue}</span> : null}
+                  {m.performance_score_status === 'withheld' ? <span title={m.performance_score_note || ''}><i class="fas fa-circle-info"></i> Performance score not published — {Number(m.performance_coverage?.tracked_players) || 0} of 22 players tracked</span> : null}
                 </div>
                 {expanded === id ? <div class="match-expanded" onClick={(e) => e.stopPropagation()}><MatrixCard title="Match Stats" stats={m.stats || {}} goalBreakdown={m.goal_breakdown || null} performanceBadge={getMatchPerfBadge(m.performance_score)} posGroup={posGroup} /></div> : null}
               </div>;

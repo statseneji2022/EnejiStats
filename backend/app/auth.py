@@ -1134,8 +1134,11 @@ async def public_clubs(
 
 @router.get("/api/config/club-levels")
 async def config_club_levels():
+    # The admin's level catalogue (catalogue_routes.py); the platform defaults until it has loaded.
+    import catalogue_routes
+    levels = await catalogue_routes.fresh_level_names("club")
     return JSONResponse(
-        {"levels": ["Professional", "Semi-professional", "Academy", "University", "Local"]}
+        {"levels": levels or ["Professional", "Semi-professional", "Academy", "University", "Local"]}
     )
 
 
@@ -1589,6 +1592,17 @@ async def register(
     )
     # ── DEBUG BLOCK END ──────────────────────────────────────────────────────
 
+    # The level is one of the admin's catalogue levels (catalogue_routes.py), stored under its catalogue name.
+    level_id = ""
+    if role in {"player", "club"}:
+        import catalogue_routes
+        _level = await catalogue_routes.level_entry(player_level if role == "player" else club_level, role)
+        level_id = _level["level_id"]
+        if role == "player":
+            player_level = _level["name"]
+        else:
+            club_level = _level["name"]
+
     # ── 6. Generate the canonical public ID ─────────────────
     level_for_id = _form_str(
         player_level if role == "player" else club_level if role == "club" else ""
@@ -1622,7 +1636,7 @@ async def register(
     if role == "player":
         display_name = " ".join(filter(None, [_form_str(first_name), _form_str(middle_name), _form_str(last_name)])).strip() or email
         role_doc = {
-            "player_level": _form_str(player_level), "first_name": _form_str(first_name),
+            "player_level": _form_str(player_level), "level_id": level_id, "first_name": _form_str(first_name),
             "middle_name": _form_str(middle_name), "last_name": _form_str(last_name), "full_name": display_name,
             "dob": _form_str(dob), "dob_visible": _form_bool(dob_visible, True), "gender": _form_str(gender),
             "height": _form_str(height), "weight": _form_str(weight), "nationality": _form_str(nationality),
@@ -1643,7 +1657,7 @@ async def register(
         registered_flag = _ir.lower() in ("registered", "true", "1", "yes")
         role_doc = {
             "full_name": _form_str(full_name), "club_name": _form_str(club_name), "club_nickname": _form_str(club_nickname),
-            "club_level": _form_str(club_level), "city": _form_str(city), "founded": _form_str(founded),
+            "club_level": _form_str(club_level), "level_id": level_id, "city": _form_str(city), "founded": _form_str(founded),
             "stadium": _form_str(stadium), "stadium_address": _form_str(stadium_address),
             "has_secondary_stadium": _form_bool(has_secondary_stadium), "stadium2": _form_str(stadium2),
             "stadium2_address": _form_str(stadium2_address), "stadium_gps2_lat": _form_str(stadium_gps2_lat) or None,

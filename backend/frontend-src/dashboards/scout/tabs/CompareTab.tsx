@@ -117,7 +117,7 @@ export default function CompareTab({ active }: { active: boolean }) {
                 })}
               </tr>
               {numberRow('Matches', summaries.map((item) => valueOf(item, (summary) => summary.matches)))}
-              {numberRow('Performance score', summaries.map((item) => valueOf(item, (summary) => (summary.matches ? summary.score : undefined))), false, (value) => value.toFixed(1))}
+              {numberRow('Performance score', summaries.map((item) => valueOf(item, (summary) => (summary.matches && summary.score ? summary.score : undefined))), false, (value) => value.toFixed(1))}
               {keys.map((key) => numberRow(statLabel(key), summaries.map((item) => valueOf(item, (summary) => summary.stats[key])), LOWER_IS_BETTER.test(key)))}
             </tbody>
           </table>

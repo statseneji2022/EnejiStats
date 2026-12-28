@@ -41,7 +41,7 @@ import './index.css';
 
           <a href="/" class="active">Home</a>
 
-          <a href="/about.html">About</a>
+          <a href="/about">About</a>
           <a href="/livescore">Livescore</a>
 
           <div class="dropdown">
@@ -58,22 +58,22 @@ import './index.css';
             </button>
 
             <div class="dropdown-menu">
-              <a href="/browse.html">Browse</a>
+              <a href="/browse">Browse</a>
             </div>
 
           </div>
 
-          <a href="/leaderboard.html">Leaderboard</a>
+          <a href="/leaderboard">Leaderboard</a>
 
-          <a href="/competitions.html">
+          <a href="/competitions">
             Competitions & Trials
           </a>
 
-          <a href="/pricing.html">Pricing</a>
+          <a href="/pricing">Pricing</a>
 
-          <a href="/contact.html">Contact</a>
+          <a href="/contact">Contact</a>
 
-          <a href="/register.html" class="btn-nav">
+          <a href="/register" class="btn-nav">
             Register / Sign In
           </a>
 
@@ -113,35 +113,35 @@ import './index.css';
           Home
         </a>
 
-        <a href="/about.html" onClick=${()=>setOpen(false)}>
+        <a href="/about" onClick=${()=>setOpen(false)}>
           About
         </a>
         <a href="/livescore" onClick=${()=>setOpen(false)}>
           Livescore
         </a>
 
-        <a href="/browse.html" onClick=${()=>setOpen(false)}>
+        <a href="/browse" onClick=${()=>setOpen(false)}>
           Browse
         </a>
 
-        <a href="/leaderboard.html" onClick=${()=>setOpen(false)}>
+        <a href="/leaderboard" onClick=${()=>setOpen(false)}>
           Leaderboard
         </a>
 
-        <a href="/competitions.html" onClick=${()=>setOpen(false)}>
+        <a href="/competitions" onClick=${()=>setOpen(false)}>
           Competitions & Trials
         </a>
 
-        <a href="/pricing.html" onClick=${()=>setOpen(false)}>
+        <a href="/pricing" onClick=${()=>setOpen(false)}>
           Pricing
         </a>
 
-        <a href="/contact.html" onClick=${()=>setOpen(false)}>
+        <a href="/contact" onClick=${()=>setOpen(false)}>
           Contact
         </a>
 
         <a
-          href="/register.html"
+          href="/register"
           style="color:var(--gold);font-weight:700"
           onClick=${()=>setOpen(false)}>
 
@@ -175,22 +175,22 @@ import './index.css';
             <h4>Quick Links</h4>
             <ul>
               <li><a href="/">Home</a></li>
-              <li><a href="/about.html">About</a></li>
+              <li><a href="/about">About</a></li>
               <li><a href="/livescore">Livescore</a></li>
-              <li><a href="/pricing.html">Pricing</a></li>
-              <li><a href="/leaderboard.html">Leaderboard</a></li>
-              <li><a href="/contact.html">Contact</a></li>
-              <li><a href="/register.html">Register</a></li>
+              <li><a href="/pricing">Pricing</a></li>
+              <li><a href="/leaderboard">Leaderboard</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/register">Register</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>For Users</h4>
             <ul>
-              <li><a href="/browse.html">Player Stats</a></li>
-              <li><a href="/browse.html?type=clubs">Club Stats</a></li>
-              <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
-              <li><a href="/register.html?role=scout">Become a Scout</a></li>
-              <li><a href="/register.html?role=agent">Agent Programme</a></li>
+              <li><a href="/browse">Player Stats</a></li>
+              <li><a href="/browse?type=clubs">Club Stats</a></li>
+              <li><a href="/register?role=dco">Become a Data Scout</a></li>
+              <li><a href="/register?role=scout">Become a Scout</a></li>
+              <li><a href="/register?role=agent">Agent Programme</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -205,9 +205,9 @@ import './index.css';
         <div class="footer-bottom">
           <span>© ${year} EnejiStats. All rights reserved.</span>
           <span>
-            <a href="/terms.html">Terms</a> ·
-            <a href="/privacy.html">Privacy</a> ·
-            <a href="/cookies.html">Cookies</a>
+            <a href="/terms-privacy">Terms</a> ·
+            <a href="/privacy-terms">Privacy</a> ·
+            <a href="/cookies">Cookies</a>
           </span>
         </div>
       </footer>`;
@@ -332,7 +332,7 @@ import './index.css';
           </div>
         </div>
         <div style="text-align:center;margin-top:2rem">
-          <a href="/leaderboard.html" class="btn btn-gold">View Full Leaderboard <i class="fas fa-arrow-right"/></a>
+          <a href="/leaderboard" class="btn btn-gold">View Full Leaderboard <i class="fas fa-arrow-right"/></a>
         </div>
       </div>
     </section>`;
@@ -406,15 +406,15 @@ import './index.css';
               <div style="margin:1rem 0">
                 ${(p.features||[]).map((f,j)=>html`<div key=${j} class="plan-feature"><i class="fas fa-check"/><span>${f}</span></div>`)}
               </div>
-              <a href="/pricing.html" class="btn btn-gold" style="width:100%;justify-content:center">View Plan</a>
+              <a href="/pricing" class="btn btn-gold" style="width:100%;justify-content:center">View Plan</a>
             </div>`):html`<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted)">
               <i class="fas fa-circle-exclamation" style="font-size:1.5rem;margin-bottom:.6rem"/>
               <div>${error||'Pricing is temporarily unavailable.'}</div>
-              <a href="/pricing.html" style="display:inline-block;margin-top:1rem;color:var(--gold);font-weight:600">Open Pricing →</a>
+              <a href="/pricing" style="display:inline-block;margin-top:1rem;color:var(--gold);font-weight:600">Open Pricing →</a>
             </div>`}
         </div>
         <div style="text-align:center;margin-top:2rem">
-          <a href="/pricing.html" style="color:var(--gold);font-weight:600">See all plans and token packages →</a>
+          <a href="/pricing" style="color:var(--gold);font-weight:600">See all plans and token packages →</a>
         </div>
       </div>
     </section>`;
@@ -432,8 +432,8 @@ import './index.css';
             <h1>Nigeria's Trusted<br/><span class="gold">Football Data</span> Platform</h1>
             <p class="hero-tag">Tracking talent with precision, integrity and reliability</p>
             <div class="hero-ctas">
-              <a href="/register.html" class="btn btn-gold"><i class="fas fa-user-plus"/> Register Free</a>
-              <a href="/browse.html" class="btn btn-outline-white"><i class="fas fa-search"/> Browse Players</a>
+              <a href="/register" class="btn btn-gold"><i class="fas fa-user-plus"/> Register Free</a>
+              <a href="/browse" class="btn btn-outline-white"><i class="fas fa-search"/> Browse Players</a>
             </div>
           </div>
         </section>
@@ -459,10 +459,10 @@ import './index.css';
             <p class="section-sub">From grassroots players to professional clubs — EnejiStats has you covered.</p>
             <div class="roles-grid">
               ${[
-                {icon:'fa-futbol',name:'Players',desc:'Track your performance, showcase your stats to scouts and clubs, and build your verified profile.',href:'/register.html?role=player'},
-                {icon:'fa-shield-halved',name:'Clubs',desc:'Monitor squad performance, request verified match stats, and find new talent through our network.',href:'/register.html?role=club'},
-                {icon:'fa-binoculars',name:'Scouts',desc:'Access verified player data, compare performances, and find the next African football star.',href:'/register.html?role=scout'},
-                {icon:'fa-handshake',name:'Agents',desc:'Manage your player portfolio, track their performance, and connect with clubs looking for talent.',href:'/register.html?role=agent'},
+                {icon:'fa-futbol',name:'Players',desc:'Track your performance, showcase your stats to scouts and clubs, and build your verified profile.',href:'/register?role=player'},
+                {icon:'fa-shield-halved',name:'Clubs',desc:'Monitor squad performance, request verified match stats, and find new talent through our network.',href:'/register?role=club'},
+                {icon:'fa-binoculars',name:'Scouts',desc:'Access verified player data, compare performances, and find the next African football star.',href:'/register?role=scout'},
+                {icon:'fa-handshake',name:'Agents',desc:'Manage your player portfolio, track their performance, and connect with clubs looking for talent.',href:'/register?role=agent'},
               ].map((r,i)=>html`<div key=${i} class="role-card" onClick=${()=>window.location.href=r.href}>
                 <div class="role-icon"><i class=${'fas '+r.icon}/></div>
                 <div class="role-name">${r.name}</div>
@@ -529,7 +529,7 @@ import './index.css';
           <div class="cta-banner">
             <h2>Ready to Track Your Football Journey?</h2>
             <p>Join thousands of players, clubs, scouts and agents on Nigeria's trusted football data platform.</p>
-            <a href="/register.html" class="btn btn-gold"><i class="fas fa-user-plus"/> Get Started Free</a>
+            <a href="/register" class="btn btn-gold"><i class="fas fa-user-plus"/> Get Started Free</a>
           </div>
         </div>
 

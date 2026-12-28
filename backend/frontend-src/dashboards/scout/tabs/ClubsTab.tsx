@@ -9,12 +9,13 @@ import { placeOf, toClub } from '../lib/normalize';
 import { useRegions } from '../state/useRegions';
 import { useSearch } from '../state/useSearch';
 import type { ScoutClub } from '../types';
+import { useLevelNames } from '../components/CataloguePicker';
 
 const EMPTY = { q: '', category: '', country: '', state: '', city: '' };
-const LEVELS = ['Professional', 'Semi-Professional', 'Academy', 'University', 'Amateur', 'Grassroots', 'Youth', 'Local'];
 const any = (label: string, values: string[]) => [{ value: '', label }, ...values.map((value) => ({ value, label: value }))];
 
 export default function ClubsTab({ active }: { active: boolean }) {
+  const levels = useLevelNames('club');
   const search = useSearch<typeof EMPTY, ScoutClub>(EMPTY, async (f, page, signal) => {
     const data = await searchApi.clubs({ q: f.q.trim(), category: f.category, country: f.country, state: f.state, lga: f.city, page, per_page: 24 }, signal);
     return { rows: (data.clubs || []).map(toClub), total: Number(data.total) || 0, page: Number(data.page) || page, pages: Number(data.pages) || 1 };
@@ -33,7 +34,7 @@ export default function ClubsTab({ active }: { active: boolean }) {
           {search.activeCount ? <button type="button" class="btn btn-ghost btn-sm" onClick={search.reset}>Clear filters</button> : null}
         </div>
         <div class="sc-filter-grid">
-          <Field label="Level" value={filters.category} onInput={set('category')} options={any('Any', LEVELS)} />
+          <Field label="Level" value={filters.category} onInput={set('category')} options={any('Any', levels.names)} />
           <Field label="Country" value={filters.country} onInput={(value) => setFilters((c) => ({ ...c, country: value, state: '', city: '' }))} options={[{ value: '', label: 'Any country' }, ...countries]} />
           <Field label="State / region" value={filters.state} onInput={(value) => setFilters((c) => ({ ...c, state: value, city: '' }))} options={any(filters.country ? 'Any' : 'Choose a country first', regions)} disabled={!regions.length} />
           <Field label="LGA / district" value={filters.city} onInput={set('city')} options={any(filters.state ? 'Any' : 'Choose a state first', subregions)} disabled={!subregions.length} />

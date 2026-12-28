@@ -104,29 +104,29 @@ import './player-profile.css';
       <div class="header-inner">
         <${Logo}/>
         <nav class="nav-desktop">
-          <a href="/">Home</a><a href="/about.html">About</a><a href="/livescore">Livescore</a>
+          <a href="/">Home</a><a href="/about">About</a><a href="/livescore">Livescore</a>
           <div class="dropdown">
             <a href="#" class="active">Stats Area <i class="fas fa-chevron-down" style="font-size:0.65rem"/></a>
-            <div class="dropdown-menu"><a href="/browse.html">Browse</a></div>
+            <div class="dropdown-menu"><a href="/browse">Browse</a></div>
           </div>
-          <a href="/leaderboard.html">Leaderboard</a>
-          <a href="/competitions.html">Competitions & Trials</a>
-          <a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a>
-          <a href="/register.html" class="btn-nav">Register / Sign In</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/competitions">Competitions & Trials</a>
+          <a href="/pricing">Pricing</a><a href="/contact">Contact</a>
+          <a href="/register" class="btn-nav">Register / Sign In</a>
         </nav>
         <button class="hamburger" onClick=${()=>setOpen(true)}><span/><span/><span/></button>
       </div>
       <div class=${'mobile-nav'+(open?' open':'')}>
         <div class="mobile-nav-top"><${Logo}/><button class="close-btn" onClick=${()=>setOpen(false)}><i class="fas fa-times"/></button></div>
         <a href="/" onClick=${()=>setOpen(false)}>Home</a>
-        <a href="/about.html" onClick=${()=>setOpen(false)}>About</a>
+        <a href="/about" onClick=${()=>setOpen(false)}>About</a>
         <a href="/livescore" onClick=${()=>setOpen(false)}>Livescore</a>
-        <a href="/browse.html" onClick=${()=>setOpen(false)}>Browse</a>
-        <a href="/leaderboard.html" onClick=${()=>setOpen(false)}>Leaderboard</a>
-        <a href="/competitions.html" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
-        <a href="/pricing.html" onClick=${()=>setOpen(false)}>Pricing</a>
-        <a href="/contact.html" onClick=${()=>setOpen(false)}>Contact</a>
-        <a href="/register.html" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
+        <a href="/browse" onClick=${()=>setOpen(false)}>Browse</a>
+        <a href="/leaderboard" onClick=${()=>setOpen(false)}>Leaderboard</a>
+        <a href="/competitions" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
+        <a href="/pricing" onClick=${()=>setOpen(false)}>Pricing</a>
+        <a href="/contact" onClick=${()=>setOpen(false)}>Contact</a>
+        <a href="/register" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
       </div>
     </header>`;
   }
@@ -141,15 +141,15 @@ import './player-profile.css';
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/browse.html">Browse Players</a></li>
-            <li><a href="/leaderboard.html">Leaderboard</a></li><li><a href="/pricing.html">Pricing</a></li>
-            <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+            <li><a href="/">Home</a></li><li><a href="/browse">Browse Players</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li><li><a href="/pricing">Pricing</a></li>
+            <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
           </ul>
         </div>
         <div class="footer-col"><h4>For Users</h4><ul>
-          <li><a href="/browse.html?type=clubs">Club Stats</a></li>
-          <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
-          <li><a href="/register.html?role=scout">Become a Scout</a></li>
+          <li><a href="/browse?type=clubs">Club Stats</a></li>
+          <li><a href="/register?role=dco">Become a Data Scout</a></li>
+          <li><a href="/register?role=scout">Become a Scout</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>
           <li><a href="mailto:enejistats@gmail.com"><i class="fas fa-envelope" style="width:16px"/> enejistats@gmail.com</a></li>
@@ -158,7 +158,7 @@ import './player-profile.css';
       </div>
       <div class="footer-bottom">
         <span>© ${year} EnejiStats. All rights reserved.</span>
-        <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span>
+        <span><a href="/terms-privacy">Terms</a> · <a href="/privacy-terms">Privacy</a></span>
       </div>
     </footer>`;
   }
@@ -301,7 +301,7 @@ import './player-profile.css';
         <i class="fas fa-user-slash"/>
         <h2>Player not found</h2>
         <p style="color:var(--muted);margin:0.75rem 0 1.5rem">This player profile does not exist or has been removed.</p>
-        <a href="/browse.html" class="btn-sm-gold">Browse Players</a>
+        <a href="/browse" class="btn-sm-gold">Browse Players</a>
       </div>
       <${Footer}/>
     </div>`;
@@ -338,7 +338,7 @@ import './player-profile.css';
 
     return html`<div>
       <${Header}/>
-       <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/browse.html">Browse Players</a> <span>›</span> ${nameOf(p)}</div>
+       <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/browse">Browse Players</a> <span>›</span> ${nameOf(p)}</div>
 
       <!-- HERO BANNER -->
       <div class="profile-hero">
@@ -366,7 +366,7 @@ import './player-profile.css';
             </div>
             <div class="hero-actions">
                 <a href=${'/player-dashboard?player='+encodeURIComponent(idOf(p)||p.id||'')} class="btn-sm-gold"><i class="fas fa-chart-line"/> Full Dashboard</a>
-              <a href="/browse.html" class="btn-sm-outline"><i class="fas fa-arrow-left"/> Back to Browse</a>
+              <a href="/browse" class="btn-sm-outline"><i class="fas fa-arrow-left"/> Back to Browse</a>
                  <button class="btn-sm-gold" style="cursor:pointer;border:none;padding:0.45rem 1rem;border-radius:6px;font-weight:700;font-size:0.82rem;display:inline-flex;align-items:center;gap:0.4rem" onClick=${()=>window.openShareModal({type:"player",name:displayName,sub:position+" · "+(p.current_club||p.club||"Free Agent"),photo:photoUrl||null,verified:!!(p.verified||p.is_verified),initials:displayName[0].toUpperCase(),stats:[{val:season.goals??p.career?.goals??0,label:"Goals"},{val:season.assists??p.career?.assists??0,label:"Assists"},{val:season.matches??p.career?.matches??0,label:"Matches"}]})}><i class="fas fa-share-nodes"/> Share Profile</button>
             </div>
           </div>
@@ -492,7 +492,7 @@ import './player-profile.css';
               ${!isLoggedIn&&html`<div class="paywall-card">
                 <h3><i class="fas fa-lock" style="color:var(--gold)"/> Full Match History Locked</h3>
                 <p>Register or sign in to view the complete match history, detailed stats, and scout-grade reports.</p>
-                <a href="/register.html" class="btn-sm-gold">Get Started Free</a>
+                <a href="/register" class="btn-sm-gold">Get Started Free</a>
               </div>`}
             </div>`}
           </div>

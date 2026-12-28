@@ -70,7 +70,7 @@ export function toSummary(data: Dict): StatsSummary {
     const number = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN;
     if (Number.isFinite(number)) stats[key] = number;
   });
-  return { matches: Number(data.matches_played) || 0, score: Number(data.performance_score) || 0, stats };
+  return { matches: Number(data.matches_played) || 0, score: Number(data.performance_score) || 0, ratedMatches: Number(data.rated_matches) || 0, stats };
 }
 
 export const toReport = (doc: Dict): ScoutReport => ({

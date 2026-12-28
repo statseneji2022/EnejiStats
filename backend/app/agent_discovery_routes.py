@@ -159,6 +159,15 @@ PLAYER_LEVELS: List[str] = [
 ]
 
 
+def _catalogue_level_names() -> List[str]:
+    """Player levels of the admin's catalogue (catalogue_routes.py)."""
+    try:
+        import catalogue_routes
+        return catalogue_routes.level_names("player")
+    except Exception:
+        return []
+
+
 # ============================================================
 # START: ROUTER EXPORT
 # ============================================================
@@ -689,7 +698,7 @@ async def get_discovery_metadata(request: Request):
         "continents":          list(CONTINENT_CODES.keys()),
         "africa_regions":      list(AFRICA_SUB_REGIONS.keys()),
         "africa_region_codes": AFRICA_SUB_REGIONS,
-        "player_levels":       PLAYER_LEVELS,
+        "player_levels":       _catalogue_level_names() or PLAYER_LEVELS,
         "position_categories": {
             cat: codes for cat, codes in POSITION_CATEGORIES.items()
         },

@@ -1,43 +1,43 @@
 {
-  "_ConfirmDialog-DAfANcop.js": {
-    "file": "dashboards/admin/ConfirmDialog-DAfANcop.js",
+  "_ConfirmDialog-DD0-bCO7.js": {
+    "file": "dashboards/admin/ConfirmDialog-DD0-bCO7.js",
     "name": "ConfirmDialog",
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_SubTabs-DvefFAyW.js",
-      "_ModalDrawer-CW8gxDag.js"
+      "_ModalDrawer-Dr_PuQwo.js"
     ]
   },
-  "_DataTable-DiT5i_cG.js": {
-    "file": "dashboards/admin/DataTable-DiT5i_cG.js",
+  "_DataTable-CyID0KCg.js": {
+    "file": "dashboards/admin/DataTable-CyID0KCg.js",
     "name": "DataTable",
     "imports": [
       "frontend-src/dashboards/admin/index.tsx"
     ]
   },
-  "_ModalDrawer-CW8gxDag.js": {
-    "file": "dashboards/admin/ModalDrawer-CW8gxDag.js",
+  "_ModalDrawer-Dr_PuQwo.js": {
+    "file": "dashboards/admin/ModalDrawer-Dr_PuQwo.js",
     "name": "ModalDrawer",
     "imports": [
       "frontend-src/dashboards/admin/index.tsx"
     ]
   },
-  "_SubTabs-DvefFAyW.js": {
-    "file": "dashboards/admin/SubTabs-DvefFAyW.js",
-    "name": "SubTabs",
+  "_Views-tY0SFk8T.js": {
+    "file": "dashboards/admin/Views-tY0SFk8T.js",
+    "name": "Views",
     "imports": [
-      "frontend-src/dashboards/admin/index.tsx"
+      "frontend-src/dashboards/admin/index.tsx",
+      "_ConfirmDialog-DD0-bCO7.js"
     ]
   },
-  "_ui-B1bEy6YQ.js": {
-    "file": "dashboards/admin/ui-B1bEy6YQ.js",
+  "_ui-C6ZCda58.js": {
+    "file": "dashboards/admin/ui-C6ZCda58.js",
     "name": "ui",
     "imports": [
       "frontend-src/dashboards/admin/index.tsx"
     ]
   },
   "frontend-src/dashboards/admin/index.tsx": {
-    "file": "dashboards/admin/admin-7PE_zU31.js",
+    "file": "dashboards/admin/admin-Dihwaa_0.js",
     "name": "admin",
     "src": "frontend-src/dashboards/admin/index.tsx",
     "isEntry": true,
@@ -55,91 +55,94 @@
     ]
   },
   "frontend-src/dashboards/admin/tabs/FinanceTab.tsx": {
-    "file": "dashboards/admin/FinanceTab-Dqs6-ar3.js",
+    "file": "dashboards/admin/FinanceTab-6X7kAZuA.js",
     "name": "FinanceTab",
     "src": "frontend-src/dashboards/admin/tabs/FinanceTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ConfirmDialog-DAfANcop.js",
-      "_ModalDrawer-CW8gxDag.js",
-      "_ui-B1bEy6YQ.js",
-      "_DataTable-DiT5i_cG.js",
-      "_SubTabs-DvefFAyW.js"
+      "_Views-tY0SFk8T.js",
+      "_ConfirmDialog-DD0-bCO7.js",
+      "_ModalDrawer-Dr_PuQwo.js",
+      "_ui-C6ZCda58.js",
+      "_DataTable-CyID0KCg.js"
     ]
   },
   "frontend-src/dashboards/admin/tabs/MatchCentreTab.tsx": {
-    "file": "dashboards/admin/MatchCentreTab-C0MeKObF.js",
+    "file": "dashboards/admin/MatchCentreTab-D4Jlg0Pr.js",
     "name": "MatchCentreTab",
     "src": "frontend-src/dashboards/admin/tabs/MatchCentreTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ModalDrawer-CW8gxDag.js",
-      "_ui-B1bEy6YQ.js"
+      "_ModalDrawer-Dr_PuQwo.js",
+      "_ui-C6ZCda58.js"
+    ],
+    "css": [
+      "dashboards/admin/MatchCentreTab-DQIT9UiL.css"
     ]
   },
   "frontend-src/dashboards/admin/tabs/MessagesTab.tsx": {
-    "file": "dashboards/admin/MessagesTab-CTyvV7sz.js",
+    "file": "dashboards/admin/MessagesTab-Btdg4F01.js",
     "name": "MessagesTab",
     "src": "frontend-src/dashboards/admin/tabs/MessagesTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ConfirmDialog-DAfANcop.js",
-      "_ui-B1bEy6YQ.js",
-      "_ModalDrawer-CW8gxDag.js",
-      "_SubTabs-DvefFAyW.js"
+      "_Views-tY0SFk8T.js",
+      "_ConfirmDialog-DD0-bCO7.js",
+      "_ui-C6ZCda58.js",
+      "_ModalDrawer-Dr_PuQwo.js"
     ]
   },
   "frontend-src/dashboards/admin/tabs/OperationsTab.tsx": {
-    "file": "dashboards/admin/OperationsTab-1NB_BViB.js",
+    "file": "dashboards/admin/OperationsTab-BaaDryv7.js",
     "name": "OperationsTab",
     "src": "frontend-src/dashboards/admin/tabs/OperationsTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ConfirmDialog-DAfANcop.js",
-      "_DataTable-DiT5i_cG.js",
-      "_ui-B1bEy6YQ.js",
-      "_ModalDrawer-CW8gxDag.js",
-      "_SubTabs-DvefFAyW.js"
+      "_Views-tY0SFk8T.js",
+      "_DataTable-CyID0KCg.js",
+      "_ui-C6ZCda58.js",
+      "_ConfirmDialog-DD0-bCO7.js",
+      "_ModalDrawer-Dr_PuQwo.js"
     ]
   },
   "frontend-src/dashboards/admin/tabs/OverviewTab.tsx": {
-    "file": "dashboards/admin/OverviewTab-BgKzaYzo.js",
+    "file": "dashboards/admin/OverviewTab-CqDdrX1N.js",
     "name": "OverviewTab",
     "src": "frontend-src/dashboards/admin/tabs/OverviewTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ui-B1bEy6YQ.js"
+      "_ui-C6ZCda58.js"
     ]
   },
   "frontend-src/dashboards/admin/tabs/SettingsTab.tsx": {
-    "file": "dashboards/admin/SettingsTab-Clo3CbqZ.js",
+    "file": "dashboards/admin/SettingsTab-K3HPDKu6.js",
     "name": "SettingsTab",
     "src": "frontend-src/dashboards/admin/tabs/SettingsTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ModalDrawer-CW8gxDag.js",
-      "_SubTabs-DvefFAyW.js",
-      "_ui-B1bEy6YQ.js"
+      "_ModalDrawer-Dr_PuQwo.js",
+      "_ConfirmDialog-DD0-bCO7.js",
+      "_ui-C6ZCda58.js"
     ]
   },
   "frontend-src/dashboards/admin/tabs/UsersTab.tsx": {
-    "file": "dashboards/admin/UsersTab-DXOC88LS.js",
+    "file": "dashboards/admin/UsersTab-KtC6Ewed.js",
     "name": "UsersTab",
     "src": "frontend-src/dashboards/admin/tabs/UsersTab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "frontend-src/dashboards/admin/index.tsx",
-      "_ConfirmDialog-DAfANcop.js",
-      "_DataTable-DiT5i_cG.js",
-      "_ui-B1bEy6YQ.js",
-      "_ModalDrawer-CW8gxDag.js",
-      "_SubTabs-DvefFAyW.js"
+      "_Views-tY0SFk8T.js",
+      "_ConfirmDialog-DD0-bCO7.js",
+      "_DataTable-CyID0KCg.js",
+      "_ui-C6ZCda58.js",
+      "_ModalDrawer-Dr_PuQwo.js"
     ]
   }
 }

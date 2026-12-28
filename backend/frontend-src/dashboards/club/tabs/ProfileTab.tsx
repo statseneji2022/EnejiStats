@@ -71,7 +71,7 @@ export default function ProfileTab() {
 
   const copyProfileLink = async () => {
     if (!clubId) { toast('Club ID not available yet', 'error', 2500); return; }
-    const profileUrl = `${window.location.origin}/club-profile.html?id=${encodeURIComponent(clubId)}`;
+    const profileUrl = `${window.location.origin}/clubs/${encodeURIComponent(clubId)}`;
     if (await copyText(profileUrl)) toast('Club profile link copied! Share it with players, scouts and other clubs.', 'success', 3000);
     else toast(`Copy this link: ${profileUrl}`, 'info', 12000);
   };

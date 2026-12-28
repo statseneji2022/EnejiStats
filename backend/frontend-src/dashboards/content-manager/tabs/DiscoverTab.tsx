@@ -13,11 +13,11 @@ import { plural, titleCase } from '../lib/format';
 import { useDashboard } from '../state/useContentManager';
 import type { DiscoverPlayer } from '../types';
 import { Dir } from './matchcentre/logic';
+import { useLevelNames } from '../components/CataloguePicker';
 
 const PAGE_SIZE = 20;
 const CONTINENTS = ['Africa', 'Europe', 'Asia', 'North America', 'South America', 'Oceania'];
 const AFRICA_REGIONS = ['West Africa', 'East Africa', 'North Africa', 'Central Africa', 'Southern Africa'];
-const LEVELS: [string, string][] = [['Professional', 'Professional'], ['Semi-Professional', 'Semi-Pro'], ['Academy', 'Academy'], ['University', 'University'], ['Amateur', 'Amateur'], ['Grassroots', 'Grassroots'], ['Youth', 'Youth'], ['Local', 'Local']];
 const POSITION_CATEGORIES = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'];
 const POSITION_GROUPS: [string, string[]][] = [['Goalkeeper', ['GK']], ['Defence', ['CB', 'LB', 'RB', 'LWB', 'RWB', 'SW']], ['Midfield', ['CDM', 'CM', 'CAM', 'DM', 'LM', 'RM']], ['Attack', ['LW', 'RW', 'CF', 'ST', 'SS', 'IF']]];
 const FEET = ['Right', 'Left', 'Both'];
@@ -72,6 +72,7 @@ function Chips({ label, options, selected, onToggle }: { label: string; options:
 const pairs = (values: string[]): [string, string][] => values.map((v) => [v, v]);
 
 export default function DiscoverTab({ active }: { active: boolean }) {
+  const levels = useLevelNames('player');
   const { data, openReport, openAgreement } = useDashboard();
   const [draft, setDraft] = useState<Filters>(BLANK);
   const [applied, setApplied] = useState<Filters>(BLANK);
@@ -208,7 +209,7 @@ export default function DiscoverTab({ active }: { active: boolean }) {
 
             <div class="form-sec">
               <div class="form-sec-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Level & position</div>
-              <Chips label="Player level" options={LEVELS} selected={draft.levels} onToggle={(v) => patch({ levels: toggleIn(draft.levels, v) })} />
+              <Chips label="Player level" options={pairs(levels.names)} selected={draft.levels} onToggle={(v) => patch({ levels: toggleIn(draft.levels, v) })} />
               <Chips label="Position category" options={pairs(POSITION_CATEGORIES)} selected={draft.position_categories} onToggle={(v) => patch({ position_categories: toggleIn(draft.position_categories, v) })} />
               {POSITION_GROUPS.map(([group, list]) => <Chips key={group} label={`${group} positions`} options={pairs(list)} selected={draft.positions} onToggle={(v) => patch({ positions: toggleIn(draft.positions, v) })} />)}
               <Chips label="Preferred foot" options={pairs(FEET)} selected={draft.preferred_foot ? [draft.preferred_foot] : []} onToggle={(v) => patch({ preferred_foot: draft.preferred_foot === v ? '' : v })} />

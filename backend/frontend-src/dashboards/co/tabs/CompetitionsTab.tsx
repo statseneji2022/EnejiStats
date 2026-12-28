@@ -6,7 +6,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
 import ModalDrawer from '../components/ModalDrawer';
 import { Loadable, SectionHead, Tag, type Tone } from '../components/ui';
-import { errorText, first, formatDate, formatDateTime, naira, text, titleCase } from '../lib/format';
+import { errorText, formatDate, formatDateTime, naira, text, titleCase } from '../lib/format';
 import { useDash } from '../state/useDash';
 import { useLoad } from '../state/useLoad';
 import type { Competition, Dict } from '../types';
@@ -94,12 +94,10 @@ function Registrations({ competition, onClose, onChanged }: { competition: Compe
 }
 
 export default function CompetitionsTab({ active }: { active: boolean }) {
-  const { toast, version, refresh, requested } = useDash();
+  const { version, refresh, requested } = useDash();
   const list = useLoad((signal) => competitionApi.list(signal), [version], active);
   const [editing, setEditing] = useState<Competition | 'new' | null>(null);
   const [regs, setRegs] = useState<Competition | null>(null);
-  const [remove, setRemove] = useState<Competition | null>(null);
-  const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
 
@@ -111,20 +109,6 @@ export default function CompetitionsTab({ active }: { active: boolean }) {
       && (!term || [item.name, item.category, item.state, item.city, item.venue].some((value) => text(value).toLowerCase().includes(term))));
   }, [list.data, search, status]);
 
-  const confirmRemove = async () => {
-    if (!remove) return;
-    setBusy(true);
-    try {
-      await competitionApi.remove(remove.id);
-      toast('Competition deleted.', 'success');
-      setRemove(null);
-      refresh();
-    } catch (failure) {
-      toast(errorText(failure), 'error');
-    } finally {
-      setBusy(false);
-    }
-  };
 
   return (
     <>
@@ -159,6 +143,7 @@ export default function CompetitionsTab({ active }: { active: boolean }) {
                   <div class="co-chips"><Tag tone={tone}>{titleCase(item.status) || 'Draft'}</Tag>{item.category ? <span class="co-chip">{item.category}</span> : null}{item.ageGroup ? <span class="co-chip">{item.ageGroup}</span> : null}</div>
                   <h3>{item.name}</h3>
                   <div class="co-comp__meta">
+                    {item.canonicalId ? <span title="Catalogue ID: the same competition cannot be registered twice"><i class="fas fa-fingerprint" aria-hidden="true"></i> {item.canonicalId}</span> : null}
                     <span><i class="fas fa-calendar" aria-hidden="true"></i> {item.startDate ? `${formatDate(item.startDate)}${item.endDate && item.endDate !== item.startDate ? ` – ${formatDate(item.endDate)}` : ''}` : 'Dates not set'}</span>
                     {item.deadline ? <span><i class="fas fa-hourglass-end" aria-hidden="true"></i> Register by {formatDate(item.deadline)}</span> : null}
                     {place(item) ? <span><i class="fas fa-location-dot" aria-hidden="true"></i> {place(item)}</span> : null}
@@ -173,7 +158,6 @@ export default function CompetitionsTab({ active }: { active: boolean }) {
                   <div class="co-pcard__foot">
                     <button type="button" class="btn btn-outline btn-sm" onClick={() => setRegs(item)}><i class="fas fa-users" aria-hidden="true"></i> Teams</button>
                     <button type="button" class="btn btn-primary btn-sm" onClick={() => setEditing(item)}><i class="fas fa-pen" aria-hidden="true"></i> Edit</button>
-                    <button type="button" class="co-icon-btn" aria-label={`Delete ${first(item.name)}`} onClick={() => setRemove(item)}><i class="fas fa-trash" aria-hidden="true"></i></button>
                   </div>
                 </article>
               );
@@ -183,11 +167,6 @@ export default function CompetitionsTab({ active }: { active: boolean }) {
       </Loadable>
       {editing ? <CompetitionForm competition={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refresh(); }} /> : null}
       {regs ? <Registrations competition={regs} onClose={() => setRegs(null)} onChanged={refresh} /> : null}
-      {remove ? (
-        <ConfirmDialog title="Delete this competition?" icon="fa-trash" danger busy={busy} confirmLabel="Delete competition"
-          message={`“${remove.name}” will be removed from the public site.${Number(remove.registeredTeams) ? ` ${remove.registeredTeams} team(s) are registered for it.` : ''}`}
-          onConfirm={confirmRemove} onCancel={() => setRemove(null)} />
-      ) : null}
     </>
   );
 }

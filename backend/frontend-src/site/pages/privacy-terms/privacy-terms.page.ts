@@ -37,11 +37,11 @@ function Header(){
       <a href="/" class="logo"><span class="eneji">ENEJI</span><span class="stats">STATS</span></a>
       <nav><ul class="nav-links">
         <li><a href="/">Home</a></li>
-        <li><a href="/about.html">About</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href="/livescore">Livescore</a></li>
-        <li><a href="/pricing.html">Pricing</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/register.html" class="btn-nav">Register / Sign In</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/register" class="btn-nav">Register / Sign In</a></li>
       </ul></nav>
       <button class="hamburger" onClick=${()=>setMenuOpen(true)} aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -50,11 +50,11 @@ function Header(){
     <div class=${'mobile-nav'+(menuOpen?' open':'')}>
       <button class="mobile-nav-close" onClick=${()=>setMenuOpen(false)}><i class="fas fa-times"></i></button>
       <a href="/" onClick=${()=>setMenuOpen(false)}>Home</a>
-      <a href="/about.html" onClick=${()=>setMenuOpen(false)}>About</a>
+      <a href="/about" onClick=${()=>setMenuOpen(false)}>About</a>
       <a href="/livescore" onClick=${()=>setMenuOpen(false)}>Livescore</a>
-      <a href="/pricing.html" onClick=${()=>setMenuOpen(false)}>Pricing</a>
-      <a href="/contact.html" onClick=${()=>setMenuOpen(false)}>Contact</a>
-      <a href="/register.html" style="color:var(--primary);font-weight:700" onClick=${()=>setMenuOpen(false)}>Register / Sign In</a>
+      <a href="/pricing" onClick=${()=>setMenuOpen(false)}>Pricing</a>
+      <a href="/contact" onClick=${()=>setMenuOpen(false)}>Contact</a>
+      <a href="/register" style="color:var(--primary);font-weight:700" onClick=${()=>setMenuOpen(false)}>Register / Sign In</a>
     </div>
   </header>`;
 }
@@ -71,17 +71,17 @@ function Footer(){
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/livescore">Livescore</a></li>
-          <li><a href="/pricing.html">Pricing</a></li><li><a href="/leaderboard.html">Leaderboard</a></li>
-          <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+          <li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/livescore">Livescore</a></li>
+          <li><a href="/pricing">Pricing</a></li><li><a href="/leaderboard">Leaderboard</a></li>
+          <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="/privacy-terms.html">Terms of Service</a></li>
-          <li><a href="/privacy-terms.html#privacy">Privacy Policy</a></li>
-          <li><a href="/cookies.html">Cookie Policy</a></li>
+          <li><a href="/privacy-terms">Terms of Service</a></li>
+          <li><a href="/privacy-terms#privacy">Privacy Policy</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -98,7 +98,7 @@ function Footer(){
     </div>
     <div class="footer-bottom">
       <span>© ${year} Enejistats. All rights reserved.</span>
-      <span><a href="/privacy-terms.html">Terms & Privacy</a> · <a href="/cookies.html">Cookies</a></span>
+      <span><a href="/privacy-terms">Terms & Privacy</a> · <a href="/cookies">Cookies</a></span>
     </div>
   </footer>`;
 }
@@ -137,7 +137,7 @@ function CookieBanner(){
     </div>`}
     <div class="cookie-banner">
       <div class="cookie-inner">
-        <p class="cookie-text">We use cookies to enhance your experience. See our <a href="/cookies.html">Cookie Policy</a> and <a href="/privacy-terms.html">Terms & Privacy</a>.</p>
+        <p class="cookie-text">We use cookies to enhance your experience. See our <a href="/cookies">Cookie Policy</a> and <a href="/privacy-terms">Terms & Privacy</a>.</p>
         <div class="cookie-actions">
           <button class="cookie-btn manage" onClick=${()=>setModalOpen(true)}>Manage preferences</button>
           <button class="cookie-btn reject" onClick=${rejectNonEssential}>Reject non-essential</button>
@@ -303,7 +303,7 @@ function TermsContent({regData}){
       <//>
 
       <${Section} id="tokens" num=${5} title="Tokens & Subscriptions">
-        <p>${co} uses a token economy to facilitate certain platform actions. Token costs and subscription prices are set exclusively by platform administrators. Current prices are always available at <a href="/pricing.html">enejistats.com/pricing.html</a> and via the platform API.</p>
+        <p>${co} uses a token economy to facilitate certain platform actions. Token costs and subscription prices are set exclusively by platform administrators. Current prices are always available at <a href="/pricing">enejistats.com/pricing</a> and via the platform API.</p>
         <p><strong>Token acquisition:</strong> Tokens may be purchased directly or earned through Data Scout activities.</p>
         <p><strong>Token flow:</strong> Tokens are locked when a request is submitted. They are deducted upon assignment or approval of a Data Collection Officer. If no DCO is assigned within 24 hours or an administrator declines the request, tokens are automatically refunded.</p>
         <p><strong>Subscriptions:</strong> Subscription plans provide enhanced features and may include token allocations. Subscription prices, periods, and features are admin-controlled.</p>
@@ -520,7 +520,7 @@ function PrivacyContent({regData}){
           <li><strong>Analytics cookies:</strong> Help us understand how users interact with the platform.</li>
           <li><strong>Marketing cookies:</strong> Used where you have consented to receive personalised content.</li>
         </ul>
-        <p>You can manage your cookie preferences at any time using the preference tool in the banner at the bottom of this page. For full details, see our <a href="/cookies.html">Cookie Policy</a>.</p>
+        <p>You can manage your cookie preferences at any time using the preference tool in the banner at the bottom of this page. For full details, see our <a href="/cookies">Cookie Policy</a>.</p>
       <//>
 
       <${Section} id="rights" num=${9} title="Your Rights (NDPR)">

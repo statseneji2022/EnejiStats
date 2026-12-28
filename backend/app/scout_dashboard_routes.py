@@ -1049,7 +1049,26 @@ async def get_player_stats_summary(player_id: str, request: Request):
             or player.get("position")
             or ""
         )
-        score = _calculate_performance_score(aggregated, position)
+        # Season score: the average of the player's match scores, counting only
+        # matches in which 11 players of each team were tracked (performance_engine.py).
+        import performance_engine
+        cards = []
+        for doc in stats_docs:
+            match_stats = doc.get("stats") if isinstance(doc.get("stats"), dict) and doc.get("stats") else doc
+            try:
+                match_score = float(doc.get("performance_score") or 0) or float(
+                    _calculate_performance_score(match_stats, position) or 0)
+            except Exception:
+                match_score = 0.0
+            cards.append({
+                "match_id": doc.get("match_id") or doc.get("matchId") or "",
+                "match_date": doc.get("match_date") or doc.get("date") or "",
+                "home_team": doc.get("home_team") or "", "away_team": doc.get("away_team") or "",
+                "performance_score": match_score,
+            })
+        await performance_engine.apply_match_gate(cards)
+        rated = [card["performance_score"] for card in cards if card.get("performance_score")]
+        score = round(sum(rated) / len(rated), 2) if rated else None
 
         return JSONResponse({
             "success":           True,
@@ -1058,6 +1077,9 @@ async def get_player_stats_summary(player_id: str, request: Request):
             "matches_played":    len(stats_docs),
             "stats":             aggregated,
             "performance_score": score,
+            "rated_matches":     len(rated),
+            "performance_score_status": "published" if rated else "withheld",
+            "performance_score_note": None if rated else performance_engine.WITHHELD_REASON,
         })
     except HTTPException:
         raise

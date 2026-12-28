@@ -1,5 +1,6 @@
 // @ts-nocheck — ported from the original EnejiStats club Match Centre; logic preserved line for line.
 /** Match Requests — find clubs, send a request, negotiate terms (accept / counter / decline / withdraw) and open the created match. */
+import { useLevelNames } from '../../components/CataloguePicker';
 import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
 import { apiCall } from '../../api';
 import {
@@ -93,7 +94,7 @@ export function FindClubs({ ctx, onSelect }) {
           <Field label="Search by Name">
             <Input value={query} placeholder="Club name..." onChange={setQuery} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); search(1); } }} />
           </Field>
-          <Field label="Category"><Select value={category} options={CLUB_CATEGORIES} placeholder="All Categories" onChange={setCategory} /></Field>
+          <Field label="Category"><Select value={category} options={levelNames.names.length ? levelNames.names.map((name) => [name, name]) : CLUB_CATEGORIES} placeholder="All Categories" onChange={setCategory} /></Field>
         </div>
 
         <details class="metric-panel">
@@ -522,6 +523,7 @@ export function MatchRequestModal({ ctx, club, editing, mode, onClose, onDone })
 }
 
 export function MatchRequestsTab({ ctx }) {
+  const levelNames = useLevelNames('club');
   const { clubId, toast, matchRequests, setMatchRequests } = ctx;
   const now = useNow();
   const [subTab, setSubTab] = useState('find');

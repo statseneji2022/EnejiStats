@@ -2003,7 +2003,11 @@ async def _load_legacy_player_matches(
 
         performance = stat_doc.get("performance_score")
         if not performance and calculate_performance_score and raw_stats:
-            performance = calculate_performance_score(raw_stats, position)
+            try:
+                performance = calculate_performance_score(
+                    raw_stats, position, stat_doc.get("minutes_played"))
+            except TypeError:
+                performance = calculate_performance_score(raw_stats, position)
 
         legacy_events = stat_doc.get("events") or stat_doc.get("action_timeline") or []
         legacy_event_views = [
@@ -2151,7 +2155,11 @@ async def _load_player_matches(
         key=lambda item: str(item.get("match_date") or item.get("date") or item.get("submitted_at") or ""),
         reverse=True,
     )
-    return merged[:max(1, min(int(limit), 200))]
+    merged = merged[:max(1, min(int(limit), 200))]
+    # A score is shown only for matches in which 11 players of each team were tracked.
+    import performance_engine
+    await performance_engine.apply_match_gate(merged)
+    return merged
 
 
 async def _active_content_manager_for_player(player: dict) -> Optional[dict]:
@@ -3606,6 +3614,10 @@ async def submit_player_stats_request(uid: str, body: StatsRequestBody, actor: O
     ``dry_run`` runs every check (club, venue, window, match, wallet, duplicates)
     and returns the price without charging or saving anything.
     The caller is responsible for authorization."""
+    # A competition is chosen from the catalogue (catalogue_routes.py), never typed freely.
+    import catalogue_routes
+    competition_fields = await catalogue_routes.competition_fields(
+        getattr(body, "competition", None), getattr(body, "competition_id", None))
     lock_key = None
     try:
         doc = await _resolve_player(uid)
@@ -3759,6 +3771,7 @@ async def submit_player_stats_request(uid: str, body: StatsRequestBody, actor: O
             "venue_province": getattr(body, "venue_province", None) or "",
             "venue_county": getattr(body, "venue_county", None) or "",
             "competition": getattr(body, "competition", None) or "",
+            **competition_fields,
             "notes": getattr(body, "notes", None) or "",
             "contact_phone": body.contact_phone or "",
             "token_cost": token_cost,

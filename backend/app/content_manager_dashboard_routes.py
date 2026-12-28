@@ -608,6 +608,16 @@ async def content_manager_player_stats(uid: str, request: Request, limit: int = 
             "performance_score": r.get("performance_score"),
         } for r in legacy_rows]
 
+    # A score is shown only for matches in which 11 players of each team were tracked.
+    import performance_engine
+    await performance_engine.apply_match_gate(rows)
+    for row in rows:
+        if row.get("performance_score_status") == "withheld" and isinstance(row.get("player"), dict):
+            row["player"] = {**row["player"], "performance_score": None}
+        if (row.get("performance_score_status") == "withheld" and isinstance(row.get("match"), dict)
+                and "performance_score" in row["match"]):
+            row["match"] = {**row["match"], "performance_score": None}
+
     card = _portfolio_card(player)
     card.pop("phone", None)     # read-only statistics never carry a player's contact details
     return JSONResponse({

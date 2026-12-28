@@ -1,3 +1,48 @@
+# One address per page, performance score rule, competitions and levels catalogue
+
+## Search engines: "alternate version of a canonical page"
+Cause: every public page answered on two addresses (`/about` and `/about.html`) and the pages linked to the
+`.html` one (about 400 links), while the canonical tag named the other; and the canonical tag named
+`enejistats.onrender.com` whatever domain the visitor was on.
+- `app/seo_canonical.py` (new): `.html` twins, trailing slashes and old names (`/privacy.html`, `/terms`, `/index.html`)
+  answer with a permanent redirect to the one address. API, static files and uploads are untouched.
+- Every internal link in `frontend-src/site`, `templates/` and the dashboards now points at the clean address;
+  profile share links use `/players/<id>` and `/clubs/<id>`.
+- Canonical, Open Graph, sitemap and robots addresses use `PUBLIC_SITE_URL`; when it is not set they use the
+  address the visitor is on. `/players?page=1` redirects to `/players`.
+- **Set `PUBLIC_SITE_URL`** on the host (e.g. `https://yourdomain.com`): requests on any other host (the
+  `onrender.com` address, `www.` or the bare domain) are then redirected to it. `CANONICAL_HOST_REDIRECT=false` turns that off.
+- After deploying, resubmit `/sitemap.xml` in Bing Webmaster Tools and Google Search Console.
+
+## Performance score
+- `app/performance_engine.py` (new) holds the formula: position weights, success-rate components (passing, duels,
+  dribbles, shooting, shot-stopping) once there are enough attempts, diminishing returns on volume, minutes played,
+  a bounded 0–10 scale with 6.0 as neutral. The old formula multiplied the score by 90 when minutes were missing.
+- A match's performance score is published only when at least 11 players of each team (22 in total) were tracked
+  in approved submissions. Otherwise player cards, club cards, content-manager reports and the scout's season score
+  carry no score for that match and say why. A club's match score is the average of its participating players.
+- Change the rule in `performance_engine.MIN_TRACKED_PER_TEAM`.
+
+## Competitions and levels
+- `app/catalogue_routes.py` (new): both lists have a canonical key and ID per entry (`CMP-…`, `LVL-…`). An existing
+  name is refused; a similar name must be confirmed. Existing competitions get their ID at start-up; older duplicates
+  are kept for their registrations and hidden from the lists.
+- Competitions are registered by the Communications Officer (while registering a competition) or the admin
+  (Settings › Competitions). Levels are created by the admin (Settings › Levels); the six existing levels are loaded
+  into the catalogue on first start. Each level names the pricing tier it is charged at.
+- Only the admin can delete. `DELETE /api/co/competitions/{id}` now answers 403 and the button is gone.
+- Every competition and level field is a search over the catalogue (`components/CataloguePicker.tsx`, one copy per
+  dashboard): admin match form, supervisor assignment, player and content-manager stats requests, officer
+  registration, public registration, scout / content-manager / agent / club level filters.
+- Matches and stats requests accept only a registered competition (or none) and store `competition_id`;
+  registration accepts only a catalogue level and stores `level_id`.
+
+## Tests
+`python -m unittest discover -s tests` from `backend/`: `test_canonical_addresses`, `test_performance_rules`,
+`test_catalogue_rules` added.
+
+---
+
 # Supervisor-given stats, club agreements, DCO account, Livescore link
 
 - **Supervisor-given stats** (`app/supervisor_stats_grants.py`): a supervisor assigns one player per match who has no

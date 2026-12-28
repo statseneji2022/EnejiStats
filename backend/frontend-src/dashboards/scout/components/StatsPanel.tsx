@@ -15,8 +15,10 @@ export default function StatsPanel({ playerId }: { playerId: string }) {
         return (
           <>
             <div class="sc-row" style="border:0;padding-top:0;">
-              <span class="sc-score" title="Performance score">{summary.score.toFixed(1)}</span>
-              <span class="sc-row__main"><span class="sc-row__title">Performance score</span><span class="sc-muted">From {summary.matches} approved match{summary.matches === 1 ? '' : 'es'}, weighted for the player's position.</span></span>
+              <span class="sc-score" title="Performance score">{summary.score ? summary.score.toFixed(1) : '—'}</span>
+              <span class="sc-row__main"><span class="sc-row__title">Performance score</span><span class="sc-muted">{summary.score
+                ? `Average of ${summary.ratedMatches || summary.matches} fully tracked match${(summary.ratedMatches || summary.matches) === 1 ? '' : 'es'}, weighted for the player's position.`
+                : 'Not published: a score needs a match in which at least 11 players of each team were tracked.'}</span></span>
             </div>
             <dl class="sc-facts">
               {entries.map(([key, value]) => (

@@ -345,6 +345,7 @@ class UnlistedAssignment(BaseModel):
     venue_lga: Optional[str] = Field(default="", max_length=80)
     venue_country: Optional[str] = Field(default="", max_length=80)
     competition: Optional[str] = Field(default="", max_length=120)
+    competition_id: Optional[str] = Field(default="", max_length=40)
     notes: Optional[str] = Field(default="", max_length=500)
 
 
@@ -352,6 +353,9 @@ class UnlistedAssignment(BaseModel):
 async def create_supervisor_assignment(supervisor_id: str, request: Request, body: UnlistedAssignment):
     sid, aliases, _ = await _identity(request, supervisor_id)
     payload = body.model_dump()
+    # A competition is chosen from the catalogue (catalogue_routes.py), never typed freely.
+    import catalogue_routes
+    payload.update(await catalogue_routes.competition_fields(payload.get("competition"), payload.pop("competition_id", None)))
     return _json(await ops.create_unlisted(sid, aliases, payload.pop("dco_id"), payload), 201)
 
 

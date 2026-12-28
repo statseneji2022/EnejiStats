@@ -15,13 +15,16 @@ import { human } from '../lib/format';
 import { useAdmin, useLoad } from '../state/useAdmin';
 import type { Dict } from '../types';
 import BankDetails from './settings/BankDetails';
+import { CompetitionsCatalogue, LevelsCatalogue } from './settings/Catalogue';
 import CountryPricing from './settings/CountryPricing';
 import Gateways from './settings/Gateways';
 import { PayRates, SubscriptionPricing, TokenCosts, TokenPackages } from './settings/Pricing';
 import { clone, same, setIn } from './settings/shared';
 import { problemsFor } from './settings/validate';
 
-type SectionId = 'subscriptions' | 'packages' | 'costs' | 'rates' | 'countries' | 'gateways' | 'bank';
+type SectionId = 'subscriptions' | 'packages' | 'costs' | 'rates' | 'countries' | 'gateways' | 'bank' | 'competitions' | 'levels';
+/** Sections that load and save on their own (no shared save bar). */
+const STANDALONE: SectionId[] = ['bank', 'competitions', 'levels'];
 const SECTIONS: { id: SectionId; label: string; icon: string; title: string; note: string; fields: string[] }[] = [
   { id: 'subscriptions', label: 'Subscriptions', icon: 'fa-crown', title: 'Subscription prices', note: 'Monthly, quarterly and annual prices for every role and level.', fields: ['subscription_pricing'] },
   { id: 'packages', label: 'Token packages', icon: 'fa-coins', title: 'Token packages', note: 'The bundles each role can buy.', fields: ['token_packages'] },
@@ -30,6 +33,8 @@ const SECTIONS: { id: SectionId; label: string; icon: string; title: string; not
   { id: 'countries', label: 'Countries', icon: 'fa-earth-africa', title: 'Country pricing', note: 'Adjust prices by country or region.', fields: ['country_multipliers'] },
   { id: 'gateways', label: 'Gateways', icon: 'fa-credit-card', title: 'Payment gateways', note: 'Flutterwave and OPay checkout.', fields: ['flutterwave', 'opay'] },
   { id: 'bank', label: 'Bank account', icon: 'fa-building-columns', title: 'Bank transfer account', note: 'The account customers pay into.', fields: [] },
+  { id: 'competitions', label: 'Competitions', icon: 'fa-trophy', title: 'Competitions', note: 'The competitions that can be selected on matches and stats requests.', fields: [] },
+  { id: 'levels', label: 'Levels', icon: 'fa-layer-group', title: 'Player and club levels', note: 'The levels a player or a club can be registered at.', fields: [] },
 ];
 /** Fields the server protects with a password confirmation (admin_dashboard_routes.save_settings). */
 const NEEDS_PASSWORD = new Set(['token_packages', 'subscription_pricing', 'token_costs', 'registration_costs', 'dco_rates', 'supervisor_rates', 'country_multipliers', 'platform_fee_percent']);
@@ -105,7 +110,11 @@ export default function SettingsTab({ active }: { active: boolean }) {
         items={SECTIONS.map((item) => ({ id: item.id, label: <>{item.label}{dirtySections.includes(item.id) ? <span class="dirty-dot" title="Unsaved changes" aria-label="unsaved changes"></span> : null}</>, icon: item.icon }))} />
 
       <Section title={current.title} icon={current.icon} note={current.note}>
-        {section === 'bank' ? <BankDetails active={active && section === 'bank'} onDirty={setBankDirty} /> : (
+        {STANDALONE.includes(section) ? (
+          section === 'bank' ? <BankDetails active={active && section === 'bank'} onDirty={setBankDirty} />
+            : section === 'competitions' ? <CompetitionsCatalogue active={active && section === 'competitions'} />
+              : <LevelsCatalogue active={active && section === 'levels'} />
+        ) : (
           <Live loading={loading} error={error} onRetry={reload} label="Loading settings…" hasData={!!draft}>
             {draft ? (
               <div class="settings-body">

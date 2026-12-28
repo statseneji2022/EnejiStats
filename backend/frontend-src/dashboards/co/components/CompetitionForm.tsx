@@ -1,6 +1,6 @@
 /** CompetitionForm — create or edit a competition: schedule, places, location, fee and registration questions. */
 import { useEffect, useState } from 'preact/hooks';
-import { competitionApi, locationApi } from '../api';
+import { ApiError, competitionApi, locationApi } from '../api';
 import { errorText, text } from '../lib/format';
 import { useDash } from '../state/useDash';
 import type { Competition, CustomField, Dict } from '../types';
@@ -77,6 +77,9 @@ export default function CompetitionForm({ competition, onClose, onSaved }: { com
   const valid = !Object.keys(errors).length && !fieldProblem;
   const show = (key: keyof Form) => (tried || form[key] ? errors[key] : undefined);
 
+  const [similar, setSimilar] = useState(false);
+  const [distinct, setDistinct] = useState(false);
+
   const submit = async (event: Event) => {
     event.preventDefault();
     setTried(true);
@@ -95,12 +98,16 @@ export default function CompetitionForm({ competition, onClose, onSaved }: { com
       ...form, name: form.name.trim(), country, region: form.state,
       maxTeams: form.maxTeams ? Number(form.maxTeams) : 0, participants: form.maxTeams ? Number(form.maxTeams) : 0,
       maxBookingSlots: form.maxBookingSlots ? Number(form.maxBookingSlots) : 0, registration_fee: form.registration_fee ? Number(form.registration_fee) : 0, customFields,
+      confirmDistinct: distinct,
     };
     try {
       if (competition) await competitionApi.update(competition.id, body); else await competitionApi.create(body);
       toast(competition ? 'Competition updated.' : 'Competition created.', 'success');
       onSaved();
     } catch (failure) {
+      // The server refuses a name that is already registered and asks before saving a similar one.
+      const detail = failure instanceof ApiError && failure.data?.detail && typeof failure.data.detail === 'object' ? failure.data.detail as Dict : {};
+      setSimilar(detail.code === 'similar');
       setError(errorText(failure));
     } finally {
       setBusy(false);
@@ -178,6 +185,10 @@ export default function CompetitionForm({ competition, onClose, onSaved }: { com
           <button type="button" class="btn btn-outline btn-sm" onClick={() => setFields((current) => [...current, { id: `cf_${Date.now()}`, label: '', key: '', type: 'text', required: false, options: [] }])}><i class="fas fa-plus" aria-hidden="true"></i> Add question</button>
         </fieldset>
         {error ? <p class="co-reason" role="alert">{error}</p> : null}
+        {similar ? (
+          <label class="co-distinct"><input type="checkbox" checked={distinct} onChange={(event) => setDistinct(event.currentTarget.checked)} /> <span>This is a different competition from the one(s) named above — save it as a new competition.</span></label>
+        ) : null}
+        <p class="co-catalogue-note">Every competition gets one catalogue ID from its name, so it cannot be registered twice. Only an administrator can delete a competition.</p>
         {tried && !valid ? <p class="co-reason" role="alert">Check the highlighted fields above.</p> : null}
         <div class="btn-row co-actions--sticky" style="justify-content:flex-end;">
           <button type="button" class="btn btn-outline" onClick={onClose} disabled={busy}>Cancel</button>

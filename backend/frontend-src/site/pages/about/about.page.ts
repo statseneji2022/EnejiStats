@@ -33,19 +33,19 @@ import './about.css';
           <${Logo}/>
           <nav class="nav-desktop">
             <a href="/">Home</a>
-            <a href="/about.html" class="active">About</a>
+            <a href="/about" class="active">About</a>
             <a href="/livescore">Livescore</a>
             <div class="dropdown">
               <a href="#">Stats Area <i class="fas fa-chevron-down" style="font-size:0.65rem"/></a>
               <div class="dropdown-menu">
-                <a href="/browse.html">Browse</a>
+                <a href="/browse">Browse</a>
               </div>
             </div>
-            <a href="/leaderboard.html">Leaderboard</a>
-             <a href="/competitions.html">Competitions & Trials</a>
-            <a href="/pricing.html">Pricing</a>
-            <a href="/contact.html">Contact</a>
-            <a href="/register.html" class="btn-nav">Register / Sign In</a>
+            <a href="/leaderboard">Leaderboard</a>
+             <a href="/competitions">Competitions & Trials</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/contact">Contact</a>
+            <a href="/register" class="btn-nav">Register / Sign In</a>
           </nav>
           <button class="hamburger" onClick=${()=>setOpen(true)}>
             <span/><span/><span/>
@@ -55,7 +55,7 @@ import './about.css';
           <div class="mobile-nav-top">
             <${Logo}/><button class="close-btn" onClick=${()=>setOpen(false)}><i class="fas fa-times"/></button>
           </div>
-          ${['/','/about.html','/livescore','/browse.html','/leaderboard.html','/competitions.html','/pricing.html','/contact.html','/register.html'].map((href,i)=>{
+          ${['/','/about','/livescore','/browse','/leaderboard','/competitions','/pricing','/contact','/register'].map((href,i)=>{
             const labels=['Home','About','Livescore','Browse','Leaderboard','Competitions & Trials','Pricing','Contact','Register / Sign In'];
             return html`<a key=${i} href=${href} onClick=${()=>setOpen(false)} style=${i===8?'color:var(--gold);font-weight:700':''}>${labels[i]}</a>`;
           })}
@@ -80,18 +80,18 @@ import './about.css';
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/livescore">Livescore</a></li>
-            <li><a href="/pricing.html">Pricing</a></li><li><a href="/leaderboard.html">Leaderboard</a></li>
-            <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+            <li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/livescore">Livescore</a></li>
+            <li><a href="/pricing">Pricing</a></li><li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>For Users</h4>
           <ul>
-            <li><a href="/browse.html">Player Stats</a></li><li><a href="/browse.html?type=clubs">Club Stats</a></li>
-            <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
-            <li><a href="/register.html?role=scout">Become a Scout</a></li>
-            <li><a href="/register.html?role=agent">Agent Programme</a></li>
+            <li><a href="/browse">Player Stats</a></li><li><a href="/browse?type=clubs">Club Stats</a></li>
+            <li><a href="/register?role=dco">Become a Data Scout</a></li>
+            <li><a href="/register?role=scout">Become a Scout</a></li>
+            <li><a href="/register?role=agent">Agent Programme</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -104,7 +104,7 @@ import './about.css';
       </div>
       <div class="footer-bottom">
         <span>© ${year} EnejiStats. All rights reserved.</span>
-        <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookies</a></span>
+        <span><a href="/terms-privacy">Terms</a> · <a href="/privacy-terms">Privacy</a> · <a href="/cookies">Cookies</a></span>
       </div>
     </footer>`;
   }
@@ -170,10 +170,10 @@ import './about.css';
    };
 
   const TABS=[
-    {id:'players',label:'Players',icon:'fa-futbol',heading:'For Players',points:['Create a verified public profile with live match statistics','Get discovered by scouts and clubs across Africa','Track your performance history across all competitions','Earn a Data Scout rating based on verified match data'],cta:'/register.html?role=player'},
-    {id:'clubs',label:'Clubs',icon:'fa-shield-halved',heading:'For Clubs',points:['Monitor your full squad performance in real-time','Request verified match data for any fixture','Compare your squad against other clubs in your league','Find new talent through our scouting network'],cta:'/register.html?role=club'},
-    {id:'scouts',label:'Scouts',icon:'fa-binoculars',heading:'For Scouts',points:['Access verified stats for players across Nigeria and Africa','Filter players by position, age, height, and performance score','Generate professional scouting reports','Connect directly with clubs and agents'],cta:'/register.html?role=scout'},
-    {id:'agents',label:'Agents',icon:'fa-handshake',heading:'For Agents',points:['Manage up to 10 player profiles from your dashboard','Track each client\'s verified performance data','Showcase your players with professional PDF reports','Commission tracking and payment management'],cta:'/register.html?role=agent'},
+    {id:'players',label:'Players',icon:'fa-futbol',heading:'For Players',points:['Create a verified public profile with live match statistics','Get discovered by scouts and clubs across Africa','Track your performance history across all competitions','Earn a Data Scout rating based on verified match data'],cta:'/register?role=player'},
+    {id:'clubs',label:'Clubs',icon:'fa-shield-halved',heading:'For Clubs',points:['Monitor your full squad performance in real-time','Request verified match data for any fixture','Compare your squad against other clubs in your league','Find new talent through our scouting network'],cta:'/register?role=club'},
+    {id:'scouts',label:'Scouts',icon:'fa-binoculars',heading:'For Scouts',points:['Access verified stats for players across Nigeria and Africa','Filter players by position, age, height, and performance score','Generate professional scouting reports','Connect directly with clubs and agents'],cta:'/register?role=scout'},
+    {id:'agents',label:'Agents',icon:'fa-handshake',heading:'For Agents',points:['Manage up to 10 player profiles from your dashboard','Track each client\'s verified performance data','Showcase your players with professional PDF reports','Commission tracking and payment management'],cta:'/register?role=agent'},
   ];
 
   const ABOUT_DEFAULTS={
@@ -243,7 +243,7 @@ import './about.css';
     },[]);
 
     const tabs=content.what_we_do_tabs||TABS;
-     const tab=tabs.find(t=>t.id===activeTab)||tabs[0]||{id:'default',label:'More',icon:'fa-circle-info',heading:'More',points:[],cta:'/register.html'};
+     const tab=tabs.find(t=>t.id===activeTab)||tabs[0]||{id:'default',label:'More',icon:'fa-circle-info',heading:'More',points:[],cta:'/register'};
 
     return html`<div>
       <${Header}/>
@@ -339,9 +339,9 @@ import './about.css';
         <div class="container">
            <h2>${content.cta_title}</h2>
            <p>${content.cta_text}</p>
-           <a href="/register.html" class="btn-gold"><i class="fas fa-user-plus"/> ${content.cta_button_text}</a>
+           <a href="/register" class="btn-gold"><i class="fas fa-user-plus"/> ${content.cta_button_text}</a>
           <span style="display:inline-block;width:1rem"/>
-           <a href="/contact.html" class="btn-gold" style="background:transparent;border:2px solid var(--gold);color:var(--gold)">${content.cta_contact_text}</a>
+           <a href="/contact" class="btn-gold" style="background:transparent;border:2px solid var(--gold);color:var(--gold)">${content.cta_contact_text}</a>
         </div>
       </section>
 

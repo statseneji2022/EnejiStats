@@ -31,29 +31,29 @@ import './club-profile.css';
       <div class="header-inner">
         <${Logo}/>
         <nav class="nav-desktop">
-          <a href="/">Home</a><a href="/about.html">About</a><a href="/livescore">Livescore</a>
+          <a href="/">Home</a><a href="/about">About</a><a href="/livescore">Livescore</a>
           <div class="dropdown">
             <a href="#" class="active">Stats Area <i class="fas fa-chevron-down" style="font-size:0.65rem"/></a>
-            <div class="dropdown-menu"><a href="/browse.html">Browse</a></div>
+            <div class="dropdown-menu"><a href="/browse">Browse</a></div>
           </div>
-          <a href="/leaderboard.html">Leaderboard</a>
-          <a href="/competitions.html">Competitions & Trials</a>
-          <a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a>
-          <a href="/register.html" class="btn-nav">Register / Sign In</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/competitions">Competitions & Trials</a>
+          <a href="/pricing">Pricing</a><a href="/contact">Contact</a>
+          <a href="/register" class="btn-nav">Register / Sign In</a>
         </nav>
         <button class="hamburger" onClick=${()=>setOpen(true)}><span/><span/><span/></button>
       </div>
       <div class=${'mobile-nav'+(open?' open':'')}>
         <div class="mobile-nav-top"><${Logo}/><button class="close-btn" onClick=${()=>setOpen(false)}><i class="fas fa-times"/></button></div>
         <a href="/" onClick=${()=>setOpen(false)}>Home</a>
-        <a href="/about.html" onClick=${()=>setOpen(false)}>About</a>
+        <a href="/about" onClick=${()=>setOpen(false)}>About</a>
         <a href="/livescore" onClick=${()=>setOpen(false)}>Livescore</a>
-        <a href="/browse.html" onClick=${()=>setOpen(false)}>Browse</a>
-        <a href="/leaderboard.html" onClick=${()=>setOpen(false)}>Leaderboard</a>
-        <a href="/competitions.html" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
-        <a href="/pricing.html" onClick=${()=>setOpen(false)}>Pricing</a>
-        <a href="/contact.html" onClick=${()=>setOpen(false)}>Contact</a>
-        <a href="/register.html" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
+        <a href="/browse" onClick=${()=>setOpen(false)}>Browse</a>
+        <a href="/leaderboard" onClick=${()=>setOpen(false)}>Leaderboard</a>
+        <a href="/competitions" onClick=${()=>setOpen(false)}>Competitions & Trials</a>
+        <a href="/pricing" onClick=${()=>setOpen(false)}>Pricing</a>
+        <a href="/contact" onClick=${()=>setOpen(false)}>Contact</a>
+        <a href="/register" style="color:var(--gold);font-weight:700" onClick=${()=>setOpen(false)}>Register / Sign In</a>
       </div>
     </header>`;
   }
@@ -66,13 +66,13 @@ import './club-profile.css';
           <p style="margin-top:0.75rem">Nigeria's trusted football data platform. Tracking talent with precision, integrity and reliability.</p>
         </div>
         <div class="footer-col"><h4>Quick Links</h4><ul>
-          <li><a href="/">Home</a></li><li><a href="/browse.html">Browse</a></li>
-          <li><a href="/leaderboard.html">Leaderboard</a></li><li><a href="/pricing.html">Pricing</a></li>
-          <li><a href="/contact.html">Contact</a></li><li><a href="/register.html">Register</a></li>
+          <li><a href="/">Home</a></li><li><a href="/browse">Browse</a></li>
+          <li><a href="/leaderboard">Leaderboard</a></li><li><a href="/pricing">Pricing</a></li>
+          <li><a href="/contact">Contact</a></li><li><a href="/register">Register</a></li>
         </ul></div>
         <div class="footer-col"><h4>For Users</h4><ul>
-          <li><a href="/browse.html">Player Stats</a></li><li><a href="/browse.html?type=clubs">Club Stats</a></li>
-          <li><a href="/register.html?role=dco">Become a Data Scout</a></li>
+          <li><a href="/browse">Player Stats</a></li><li><a href="/browse?type=clubs">Club Stats</a></li>
+          <li><a href="/register?role=dco">Become a Data Scout</a></li>
         </ul></div>
         <div class="footer-col"><h4>Connect</h4><ul>
           <li><a href="mailto:enejistats@gmail.com"><i class="fas fa-envelope" style="width:16px"/> enejistats@gmail.com</a></li>
@@ -80,7 +80,7 @@ import './club-profile.css';
       </div>
       <div class="footer-bottom">
         <span>© ${year} EnejiStats. All rights reserved.</span>
-        <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span>
+        <span><a href="/terms-privacy">Terms</a> · <a href="/privacy-terms">Privacy</a></span>
       </div>
     </footer>`;
   }
@@ -137,7 +137,7 @@ import './club-profile.css';
         <i class="fas fa-shield-slash"/>
         <h2>Club not found</h2>
         <p style="color:var(--muted);margin:0.75rem 0 1.5rem">This club profile does not exist or has been removed.</p>
-        <a href="/browse.html?type=clubs" class="btn-sm-gold">Browse Clubs</a>
+        <a href="/browse?type=clubs" class="btn-sm-gold">Browse Clubs</a>
       </div>
       <${Footer}/></div>`;
 
@@ -173,7 +173,7 @@ import './club-profile.css';
               <div class="hs"><div class="hs-val">${winPct}%</div><div class="hs-label">Win Rate</div></div>
             </div>
             <div class="hero-actions">
-              <a href="/browse.html?type=clubs" class="btn-sm-outline"><i class="fas fa-arrow-left"/> Back to Browse</a>
+              <a href="/browse?type=clubs" class="btn-sm-outline"><i class="fas fa-arrow-left"/> Back to Browse</a>
               <button class="btn-sm-gold" style="cursor:pointer;border:none;padding:0.45rem 1rem;border-radius:6px;font-weight:700;font-size:0.82rem;display:inline-flex;align-items:center;gap:0.4rem" onClick=${()=>window.openShareModal({type:"club",name:c.name,sub:(c.league||c.category||"")+" · "+(c.city||"")+(c.state?", "+c.state:""),photo:c.badge_url||c.badge||null,verified:!!c.verified,rating:null,initials:(c.name||"?")[0].toUpperCase(),stats:[{val:W,label:"Wins"},{val:D,label:"Draws"},{val:L,label:"Losses"},{val:season.points||0,label:"Points"}]})}><i class="fas fa-share-nodes"/> Share Profile</button>
             </div>
           </div>
@@ -250,7 +250,7 @@ import './club-profile.css';
               ${!isLoggedIn&&html`<div class="paywall-card">
                 <h3><i class="fas fa-lock" style="color:var(--gold)"/> Full Squad Details Locked</h3>
                 <p>Register free to view full squad stats, contact information, and more.</p>
-                <a href="/register.html" class="btn-sm-gold">Get Started Free</a>
+                <a href="/register" class="btn-sm-gold">Get Started Free</a>
               </div>`}
             </div>`}
 
@@ -277,7 +277,7 @@ import './club-profile.css';
               ${!isLoggedIn&&html`<div class="paywall-card">
                 <h3><i class="fas fa-lock" style="color:var(--gold)"/> Full Match Stats Locked</h3>
                 <p>Sign in to view detailed match reports, player ratings per game, and more.</p>
-                <a href="/register.html" class="btn-sm-gold">Get Started Free</a>
+                <a href="/register" class="btn-sm-gold">Get Started Free</a>
               </div>`}
             </div>`}
           </div>

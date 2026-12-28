@@ -61,7 +61,7 @@ export default function ProfileTab() {
   const handlePrint = () => window.print();
   const copyProfileLink = async () => {
     if (!playerId) { toast('Player ID not available yet', 'error', 2500); return; }
-    const profileUrl = `${window.location.origin}/player-profile.html?id=${encodeURIComponent(playerId)}`;
+    const profileUrl = `${window.location.origin}/players/${encodeURIComponent(playerId)}`;
     if (await copyText(profileUrl)) toast('Profile link copied! Share it so scouts can view your card.', 'success', 3000);
     else toast(`Copy this link: ${profileUrl}`, 'info', 12000);
   };

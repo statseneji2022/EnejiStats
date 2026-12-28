@@ -9,15 +9,16 @@ import { toPlayer } from '../lib/normalize';
 import { useRegions } from '../state/useRegions';
 import { useSearch } from '../state/useSearch';
 import type { ScoutPlayer } from '../types';
+import { useLevelNames } from '../components/CataloguePicker';
 
 const EMPTY = { q: '', position: '', category: '', foot: '', nationality: '', country: '', state: '', city: '', ageMin: '', ageMax: '', heightMin: '', heightMax: '', hasAgent: '', hasContract: '' };
 const POSITIONS = ['GK', 'CB', 'LB', 'RB', 'LWB', 'RWB', 'CDM', 'CM', 'CAM', 'LM', 'RM', 'LW', 'RW', 'CF', 'ST'];
-const LEVELS = ['Professional', 'Semi-Professional', 'Academy', 'University', 'Amateur', 'Grassroots', 'Youth', 'Local'];
 const any = (label: string, values: string[]) => [{ value: '', label }, ...values.map((value) => ({ value, label: value }))];
 const YES_NO = (yes: string, no: string) => [{ value: '', label: 'Any' }, { value: 'true', label: yes }, { value: 'false', label: no }];
 const PAGE_SIZE = 24;
 
 export default function PlayersTab({ active }: { active: boolean }) {
+  const levels = useLevelNames('player');
   const search = useSearch<typeof EMPTY, ScoutPlayer>(EMPTY, async (f, page, signal) => {
     const data = await searchApi.players({
       q: f.q.trim(), position: f.position, category: f.category, foot: f.foot, nationality: f.nationality.trim(), country: f.country, state: f.state, lga: f.city,
@@ -47,7 +48,7 @@ export default function PlayersTab({ active }: { active: boolean }) {
         {advanced ? (
           <>
             <div class="sc-filter-grid">
-              <Field label="Playing level" value={filters.category} onInput={set('category')} options={any('Any', LEVELS)} />
+              <Field label="Playing level" value={filters.category} onInput={set('category')} options={any('Any', levels.names)} />
               <Field label="Preferred foot" value={filters.foot} onInput={set('foot')} options={any('Any', ['Right', 'Left', 'Both'])} />
               <Field label="Nationality" value={filters.nationality} onInput={set('nationality')} placeholder="e.g. Nigerian" maxLength={60} />
               <Field label="Country" value={filters.country} onInput={(value) => setFilters((c) => ({ ...c, country: value, state: '', city: '' }))} options={[{ value: '', label: 'Any country' }, ...countries]} />

@@ -40,12 +40,12 @@ import './login.css';
     communication_officer: 'fa-satellite-dish', customer_care: 'fa-headset'
   };
   const ROLE_DASHBOARDS = {
-    player: '/player-dashboard.html', club: '/club-dashboard.html',
-    scout: '/scout-dashboard.html', agent: '/agent-dashboard.html',
-    dco: '/dco-dashboard.html', supervisor: '/supervisor-dashboard.html',
-    admin: '/admin-dashboard.html',
-    communication_officer: '/co-dashboard.html',
-    customer_care: '/cc-dashboard.html'
+    player: '/player-dashboard', club: '/club-dashboard',
+    scout: '/scout-dashboard', agent: '/agent-dashboard',
+    dco: '/dco-dashboard', supervisor: '/supervisor-dashboard',
+    admin: '/admin-dashboard',
+    communication_officer: '/co-dashboard',
+    customer_care: '/cc-dashboard'
   };
 
   function fmtError(code) {
@@ -304,7 +304,7 @@ import './login.css';
             </button>`)}
         </div>
 
-        <p class="register-link">Don't have an account yet? <a href="/register.html">Register here →</a></p>
+        <p class="register-link">Don't have an account yet? <a href="/register">Register here →</a></p>
       </form>`;
   }
 
@@ -347,7 +347,7 @@ import './login.css';
     useEffect(() => {
       if (step !== 4) return;
       const t = setInterval(() => setRedirectSecs(s => {
-        if (s <= 1) { clearInterval(t); window.location.href = '/login.html'; return 0; }
+        if (s <= 1) { clearInterval(t); window.location.href = '/login'; return 0; }
         return s - 1;
       }), 1000);
       return () => clearInterval(t);
@@ -648,7 +648,7 @@ import './login.css';
           Redirecting to sign in in <strong>${redirectSecs}s</strong>…
         </p>
       </div>
-      <a href="/login.html" class="btn-signin" style="display:inline-flex;text-decoration:none">
+      <a href="/login" class="btn-signin" style="display:inline-flex;text-decoration:none">
         <i class="fas fa-sign-in-alt"></i> Sign In Now
       </a>
     </div>`;
@@ -694,7 +694,7 @@ import './login.css';
             <li><i class="fas fa-check-circle"></i> Secure, data-driven talent tracking</li>
           </ul>
           <blockquote class="lp-quote">"Every stat, every match, every moment — verified."</blockquote>
-          <p class="lp-cta">Don't have an account? <a href="/register.html">Register here →</a></p>
+          <p class="lp-cta">Don't have an account? <a href="/register">Register here →</a></p>
         </div>
 
         <div class="right-panel">

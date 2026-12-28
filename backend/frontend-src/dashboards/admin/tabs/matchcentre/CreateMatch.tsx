@@ -1,6 +1,7 @@
 /** Schedule a match between two registered clubs, with its venue, tracking scope and up to three supervisors. */
 import { useEffect, useState } from 'preact/hooks';
 import { matchApi, messageOf } from '../../api';
+import CataloguePicker from '../../components/CataloguePicker';
 import ModalDrawer from '../../components/ModalDrawer';
 import { Busy, Field } from '../../components/ui';
 import { human, listOf, personName, pick } from '../../lib/format';
@@ -55,9 +56,7 @@ export default function CreateMatch({ onClose, onCreated }: { onClose: () => voi
   const [supervisors, setSupervisors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const lookups = useLoad(async (signal) => {
-    const [sup, categories, competitions] = await Promise.allSettled([matchApi.supervisors(signal), matchApi.categories(signal), matchApi.competitions(signal)]);
-    const read = (result: PromiseSettledResult<Dict>, keys: string[]) => (result.status === 'fulfilled' ? listOf<Dict>(result.value, keys) : []);
-    return { supervisors: read(sup, ['supervisors']), categories: read(categories, ['categories']).map((item) => String(item.name)), competitions: read(competitions, ['competitions']).map((item) => String(item.name)) };
+    return { supervisors: listOf<Dict>(await matchApi.supervisors(signal), ['supervisors']) };
   }, []);
   const set = (key: keyof typeof form) => (value: string) => setForm((current) => ({ ...current, [key]: value }));
 
@@ -101,14 +100,10 @@ export default function CreateMatch({ onClose, onCreated }: { onClose: () => voi
           <Field id="cm-tz" label="Time zone" value={form.match_timezone} onChange={set('match_timezone')} options={TIMEZONES.map((zone) => ({ value: zone, label: zone }))} />
           <Field id="cm-venue" label="Venue" value={form.venue} onChange={set('venue')} required maxLength={160} placeholder="Stadium or pitch name" />
           <div class="form-group">
-            <label for="cm-category">Category</label>
-            <input id="cm-category" list="cm-categories" value={form.category} maxLength={80} placeholder="e.g. Professional, Academy" onInput={(event) => set('category')(event.currentTarget.value)} />
-            <datalist id="cm-categories">{(lookups.data?.categories ?? []).map((item) => <option key={item} value={item} />)}</datalist>
+            <CataloguePicker kind="level" appliesTo="club" id="cm-category" label="Category (level)" value={form.category} onPick={(name) => set('category')(name)} hint="Left empty, the home club's level is used." />
           </div>
           <div class="form-group">
-            <label for="cm-competition">Competition</label>
-            <input id="cm-competition" list="cm-competitions" value={form.competition} maxLength={120} placeholder="League, cup or friendly" onInput={(event) => set('competition')(event.currentTarget.value)} />
-            <datalist id="cm-competitions">{(lookups.data?.competitions ?? []).map((item) => <option key={item} value={item} />)}</datalist>
+            <CataloguePicker kind="competition" id="cm-competition" label="Competition" value={form.competition} onPick={(name) => set('competition')(name)} hint="Register new competitions under Settings › Competitions." />
           </div>
           <Field id="cm-tracking" label="Stats tracking" value={form.tracking} onChange={set('tracking')} options={TRACKING_OPTIONS} wide hint={noTracking ? 'No field staff can be assigned to a match without tracking.' : 'A tracking request is created so the match can be assigned to field staff.'} />
         </div>

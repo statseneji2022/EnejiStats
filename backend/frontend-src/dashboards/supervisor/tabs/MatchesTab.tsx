@@ -1,5 +1,6 @@
 /** Matches & Assignments — the supervisor's fixtures, their coverage, and every assignment. */
 import { useEffect, useState } from 'preact/hooks';
+import CataloguePicker from '../components/CataloguePicker';
 import { operationsApi, teamApi } from '../api';
 import EmptyState from '../components/EmptyState';
 import EnejiLoader from '../components/EnejiLoader';
@@ -59,7 +60,7 @@ function UnlistedForm({ onClose }: { onClose: () => void }) {
         </div>
         <div class="form-row">{field('home_team', 'Home team', 'text', true)}{field('away_team', 'Away team', 'text', true)}</div>
         <div class="form-row">{field('match_date', 'Date', 'date', true, 10)}{field('match_time', 'Kickoff (Nigeria time)', 'time', true, 5)}</div>
-        <div class="form-row">{field('venue', 'Venue', 'text', false, 160)}{field('competition', 'Competition')}</div>
+        <div class="form-row">{field('venue', 'Venue', 'text', false, 160)}<div class="form-group"><CataloguePicker kind="competition" id="sv-un-competition" label="Competition" value={form.competition} onPick={(name) => setForm((current) => ({ ...current, competition: name }))} /></div></div>
         <div class="form-row">{field('venue_state', 'State', 'text', false, 80)}{field('venue_lga', 'LGA', 'text', false, 80)}{field('venue_country', 'Country', 'text', false, 80)}</div>
         <div class="form-group"><label for="sv-un-notes">Instructions</label><textarea id="sv-un-notes" rows={2} maxLength={500} value={form.notes} onInput={set('notes')} /></div>
         {error ? <p class="sv-reason" role="alert">{error}</p> : null}

@@ -18,6 +18,8 @@ export interface Competition {
   latitude?: number | null; longitude?: number | null; organiserPhone: string; organiserName: string; registration_fee: number;
   customFields: CustomField[]; description: string; prize: string; contact: string; rules: string; eligibleTypes: string; eligibleClubs: string;
   ageGroup: string; regLink: string;
+  /** Catalogue identity derived from the name (catalogue_routes.py); one per competition. */
+  canonicalId?: string; duplicateOf?: string;
 }
 export interface Ticket { ticketId: string; userName: string; userType: string; agent: string; category: string; startTime: string; endTime: string; duration: string; status: string; notes: string; }
 export interface TicketMessage { id: string; sender: string; text: string; time: string; }
